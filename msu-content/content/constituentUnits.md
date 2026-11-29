@@ -13,14 +13,14 @@ units:
     presidentImage: /msu-content/images/2803.jpg
     presidentPhone: +91 9876543210
     secretary: Emeni Pf Chachei
-    secretaryImage: ''
+    secretaryImage: /msu-content/images/2823.jpg
     secretaryPhone: +91 9876543210
   - name: Maopungdong Student Union
     zone: Manipur
     location: Mao
     email: ''
     president: Ms. Abel Chahrene
-    presidentImage: /msu-content/images/2808.jpg
+    presidentImage: /msu-content/images/2569.jpg
     presidentPhone: '+91841385858649'
     secretary: Mr. Ch David
     secretaryImage: /msu-content/images/2810.jpg
