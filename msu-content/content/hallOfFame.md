@@ -1,11 +1,11 @@
 ---
 hallOfFame:
   presidents:
-    - name: Matekho Pekosii
+    - name: Mr. Matekho Pekosii
       tenure: 2024 - 2025
       description: '.'
       image: /msu-content/images/2412.jpg
-    - name: Mariikho O Leriina
+    - name: Mr. Mariikho O Leriina
       tenure: 2019 - 2023
       description: '.'
       image: /msu-content/images/2411.jpg
