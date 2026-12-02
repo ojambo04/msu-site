@@ -56,7 +56,7 @@ units:
     secretaryImage: /msu-content/images/2817.jpg
     secretaryPhone: '6909294503'
   - name: Punanamei Youth and Students' Organisation
-    zone: Manipu
+    zone: Manipur
     location: Mao
     email: ''
     president: Mr. Khoziio Maheo
