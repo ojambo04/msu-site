@@ -55,4 +55,54 @@ units:
     secretary: Mr. Asiisii Athikho
     secretaryImage: /msu-content/images/2817.jpg
     secretaryPhone: '6909294503'
+  - name: Punanamei Youth and Students' Organisation
+    zone: Manipu
+    location: Mao
+    email: ''
+    president: Mr. Khoziio Maheo
+    presidentImage: /msu-content/images/2886.jpg
+    presidentPhone: '6009174460'
+    secretary: Mr. Thohrii Sapriina
+    secretaryImage: /msu-content/images/2899.jpg
+    secretaryPhone: '8586029850'
+  - name: Robve Solephe Youth & Student Organization
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Mr. Kazhiikho Victor
+    presidentImage: /msu-content/images/3056.jpg
+    presidentPhone: '7005384213'
+    secretary: Mr. Hriiziio Kape
+    secretaryImage: /msu-content/images/3057.jpg
+    secretaryPhone: '8974771461'
+  - name: Song Song Youth & Students' Organisation
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Mr. Dominic Thoziio
+    presidentImage: /msu-content/images/3022.jpg
+    presidentPhone: '9862366389'
+    secretary: Mr. Ashihrii Lokho
+    secretaryImage: /msu-content/images/3025.jpg
+    secretaryPhone: '7005681930'
+  - name: Makhan Khullen Student Union
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Mr. Ngokheni Maneo
+    presidentImage: /msu-content/images/3058.jpg
+    presidentPhone: '8974972338'
+    secretary: Ms. S Manedziia Khrasi
+    secretaryImage: /msu-content/images/3059.jpg
+    secretaryPhone: '9366509581'
+  - name: Chakumai Students Union
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Mr. Chokho Charana
+    presidentImage: /msu-content/images/3079.jpg
+    presidentPhone: '7085377452'
+    secretary: Mr. Kaihrii Charana
+    secretaryImage: /msu-content/images/3031.jpg
+    secretaryPhone: 93661 43185
 ---
