@@ -19,14 +19,14 @@ bodies:
   - name: Mao Students' Union Senapati
     zone: Manipur
     location: Senapati DHQ, Manipur
-    description: Apex subordinate body serving students in Senapati district headquarters and surrounding higher secondary institutions.
+    description: Apex subordinate body serving students in Senapati district headquarters and surrounding higher secondary institutions and Colleges in Senapati.
     email: msu.senapati@gmail.com
-    president: President Name
-    presidentImage: ''
-    presidentPhone: +91 9612045678
-    secretary: Secretary Name
-    secretaryImage: ''
-    secretaryPhone: +91 9856045678
+    president: Mr. N Chapeji Chalai
+    presidentImage: /msu-content/images/3080.jpg
+    presidentPhone: '9773539419'
+    secretary: Mr.  Leshihrii Lovingson
+    secretaryImage: /msu-content/images/3081.jpg
+    secretaryPhone: 81309 73488
   - name: Mao Students' Union Kohima
     zone: Nagaland
     location: Kohima, Nagaland
