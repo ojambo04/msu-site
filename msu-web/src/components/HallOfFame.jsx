@@ -33,7 +33,7 @@ const HallOfFame = ({ data }) => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 gap-6">
         <div>
-          <h4 className="text-xs font-bold text-accent tracking-widest uppercase mb-1">Legendary Leadership</h4>
+          <h4 className="text-xs font-bold text-accent dark:text-amber-400 tracking-widest uppercase mb-1">Legendary Leadership</h4>
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white font-serif">Hall of Fame</h2>
         </div>
 

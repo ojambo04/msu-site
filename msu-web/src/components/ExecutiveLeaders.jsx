@@ -11,8 +11,8 @@ const ExecutiveLeaders = ({ leaders }) => {
   return (
     <div className="w-full max-w-6xl mx-auto py-12 px-4 slide-up">
       <div className="mb-10">
-        <h4 className="text-sm font-bold text-accent tracking-widest uppercase mb-2">Key Executive Leaders</h4>
-        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white font-serif">President & General Secretary Section</h2>
+        <h4 className="text-sm font-bold text-accent dark:text-amber-400 tracking-widest uppercase mb-2">Key Executive Leaders</h4>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white font-serif">President & General Secretary Section</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -20,7 +20,7 @@ const ExecutiveLeaders = ({ leaders }) => {
           <div key={index} className="bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden shadow-xl border border-slate-100 dark:border-zinc-800 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
             {/* Top Half - Dark Blue */}
             <div className="bg-[#20387b] p-8 flex flex-col md:flex-row items-center md:items-start gap-6">
-              <div 
+              <div
                 className={`w-32 h-32 rounded-3xl p-1 border-2 border-yellow-400 shrink-0 overflow-hidden bg-white/10 ${leader.image ? 'cursor-pointer hover:opacity-90' : ''} transition-opacity flex items-center justify-center`}
                 onClick={() => leader.image && setSelectedImage(getImageUrl(leader.image))}
               >
@@ -66,16 +66,16 @@ const ExecutiveLeaders = ({ leaders }) => {
                 <svg className="w-5 h-5 mr-3 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                Email: <a href={`mailto:${leader.email}`} className="ml-1 text-primary dark:text-primary-light hover:underline">{leader.email}</a>
+                Email: <a href={`mailto:${leader.email}`} className="ml-1 text-primary dark:text-blue-400 hover:underline">{leader.email}</a>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      <ImageModal 
-        imageUrl={selectedImage} 
-        onClose={() => setSelectedImage(null)} 
+      <ImageModal
+        imageUrl={selectedImage}
+        onClose={() => setSelectedImage(null)}
       />
     </div>
   );

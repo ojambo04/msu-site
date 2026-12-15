@@ -139,6 +139,25 @@ const ResourceList = ({ data, activeTab }) => {
     [activeYearEntry]
   );
 
+  const renderNameList = (items) => {
+    if (!items || items.length === 0) {
+      return <span className="text-slate-400 dark:text-zinc-500">—</span>;
+    }
+    if (items.length === 1) {
+      return <span className="font-medium">{items[0]}</span>;
+    }
+    return (
+      <ul className="space-y-1.5">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2 font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-2"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  };
+
   const renderScholarships = () => {
     if (scholarshipYears.length === 0) {
       return (
@@ -254,76 +273,98 @@ const ResourceList = ({ data, activeTab }) => {
             </p>
           </div>
         ) : (
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-300 dark:border-zinc-700 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-gradient-to-r from-[#1a2e66] to-[#20387b] text-white text-xs uppercase tracking-wider">
-                    <th className="py-4 px-5 font-bold w-20 text-center border border-[#2d4894]">Sl. No</th>
-                    <th className="py-4 px-5 font-bold border border-[#2d4894]">School</th>
-                    <th className="py-4 px-5 font-bold border border-[#2d4894]">Recipient Name</th>
-                    <th className="py-4 px-5 font-bold border border-[#2d4894]">Sponsors</th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  {filteredScholarships.map((row, index) => (
-                    <tr
-                      key={row.school}
-                      className="even:bg-slate-50/50 dark:even:bg-zinc-800/20 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 transition-colors align-top"
-                    >
-                      <td className="py-4 px-5 text-center border border-slate-200 dark:border-zinc-700/80">
-                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 dark:bg-zinc-800 text-xs font-mono font-bold text-slate-600 dark:text-zinc-300">
-                          {index + 1}
+          <>
+            {/* Mobile Responsive Cards (< md) */}
+            <div className="md:hidden space-y-4">
+              {filteredScholarships.map((row, index) => (
+                <div
+                  key={row.school}
+                  className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-300 dark:border-zinc-700 shadow-sm overflow-hidden"
+                >
+                  <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-[#1a2e66] to-[#20387b] text-white">
+                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/15 text-xs font-mono font-bold shrink-0">
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold font-serif text-sm leading-snug">
+                        {row.school}
+                      </h3>
+                      {row.recipients.length > 1 && (
+                        <span className="inline-block mt-1 text-[11px] font-medium text-blue-100">
+                          {row.recipients.length} Recipients
                         </span>
-                      </td>
-                      <td className="py-4 px-5 border border-slate-200 dark:border-zinc-700/80">
-                        <div className="font-bold text-slate-900 dark:text-white font-serif text-[15px] leading-snug">
-                          {row.school}
-                        </div>
-                        {row.recipients.length > 1 && (
-                          <span className="inline-block mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
-                            {row.recipients.length} Recipients
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-4 px-5 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700/80">
-                        {row.recipients.length === 0 ? (
-                          <span className="text-slate-400 dark:text-zinc-500">—</span>
-                        ) : row.recipients.length === 1 ? (
-                          <span className="font-medium">{row.recipients[0]}</span>
-                        ) : (
-                          <ul className="space-y-1.5">
-                            {row.recipients.map((recipient) => (
-                              <li key={recipient} className="flex items-center gap-2 font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
-                                <span>{recipient}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </td>
-                      <td className="py-4 px-5 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700/80">
-                        {row.sponsors.length === 0 ? (
-                          <span className="text-slate-400 dark:text-zinc-500">—</span>
-                        ) : row.sponsors.length === 1 ? (
-                          <span className="font-medium">{row.sponsors[0]}</span>
-                        ) : (
-                          <ul className="space-y-1.5">
-                            {row.sponsors.map((sponsor) => (
-                              <li key={sponsor} className="flex items-center gap-2 font-medium">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
-                                <span>{sponsor}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="divide-y divide-slate-200 dark:divide-zinc-700/80 text-sm">
+                    <div className="p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1.5">
+                        Recipient Name
+                      </p>
+                      <div className="text-slate-700 dark:text-zinc-200">
+                        {renderNameList(row.recipients)}
+                      </div>
+                    </div>
+                    <div className="p-4 bg-slate-50/50 dark:bg-zinc-800/20">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1.5">
+                        Sponsors
+                      </p>
+                      <div className="text-slate-700 dark:text-zinc-200">
+                        {renderNameList(row.sponsors)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
+
+            {/* Desktop Bordered Table (>= md) */}
+            <div className="hidden md:block bg-white dark:bg-zinc-900 rounded-2xl border border-slate-300 dark:border-zinc-700 shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-gradient-to-r from-[#1a2e66] to-[#20387b] text-white text-xs uppercase tracking-wider">
+                      <th className="py-4 px-5 font-bold w-20 text-center border border-[#2d4894]">Sl. No</th>
+                      <th className="py-4 px-5 font-bold border border-[#2d4894]">School</th>
+                      <th className="py-4 px-5 font-bold border border-[#2d4894]">Recipient Name</th>
+                      <th className="py-4 px-5 font-bold border border-[#2d4894]">Sponsors</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-sm">
+                    {filteredScholarships.map((row, index) => (
+                      <tr
+                        key={row.school}
+                        className="even:bg-slate-50/50 dark:even:bg-zinc-800/20 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 transition-colors align-top"
+                      >
+                        <td className="py-4 px-5 text-center border border-slate-200 dark:border-zinc-700/80">
+                          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 dark:bg-zinc-800 text-xs font-mono font-bold text-slate-600 dark:text-zinc-300">
+                            {index + 1}
+                          </span>
+                        </td>
+                        <td className="py-4 px-5 border border-slate-200 dark:border-zinc-700/80">
+                          <div className="font-bold text-slate-900 dark:text-white font-serif text-[15px] leading-snug">
+                            {row.school}
+                          </div>
+                          {row.recipients.length > 1 && (
+                            <span className="inline-block mt-1.5 text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+                              {row.recipients.length} Recipients
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-4 px-5 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700/80">
+                          {renderNameList(row.recipients)}
+                        </td>
+                        <td className="py-4 px-5 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700/80">
+                          {renderNameList(row.sponsors)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
         )}
 
         {felicitationImages.length > 0 && (

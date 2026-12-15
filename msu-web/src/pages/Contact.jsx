@@ -141,7 +141,7 @@ const Contact = () => {
               <MapPin className="text-slate-500 mt-1 shrink-0" size={18} />
               <p className="text-slate-700 dark:text-zinc-300 text-[15px]">
                 <span className="font-bold text-slate-900 dark:text-white block mb-1">Address:</span>
-                <span className="text-slate-900 px-1.5 font-medium rounded inline-block">{address}</span>
+                <span className="text-slate-900 dark:text-zinc-200 px-1.5 font-medium rounded inline-block">{address}</span>
               </p>
             </div>
 

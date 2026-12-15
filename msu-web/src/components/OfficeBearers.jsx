@@ -27,8 +27,8 @@ const OfficeBearers = ({ bearers }) => {
       {/* Header and Filter */}
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-10 gap-6">
         <div>
-          <h4 className="text-sm font-bold text-accent tracking-widest uppercase mb-2">Central Secretariat & Portfolios</h4>
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white font-serif">Office Bearers Directory</h2>
+          <h4 className="text-sm font-bold text-accent dark:text-amber-400 tracking-widest uppercase mb-2">Central Secretariat & Portfolios</h4>
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white font-serif">Office Bearers Directory</h2>
         </div>
 
         <div className="flex flex-wrap gap-2">

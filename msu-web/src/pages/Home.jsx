@@ -99,7 +99,7 @@ const Home = () => {
           <NavLink to={homeData?.features?.[0]?.link || "/leadership"} className="bg-white dark:bg-zinc-900 p-8 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.05)] hover:shadow-[0_10px_40px_rgb(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-300 border border-slate-100 dark:border-zinc-800 group relative overflow-hidden flex flex-col items-center text-center">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#152759] to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <div className="w-16 h-16 bg-slate-50 dark:bg-zinc-800 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#152759] transition-colors duration-300 shadow-sm border border-slate-100 dark:border-zinc-700">
-              <svg className="w-8 h-8 text-[#152759] group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-8 h-8 text-[#152759] dark:text-blue-400 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
@@ -121,7 +121,7 @@ const Home = () => {
           <NavLink to={homeData?.features?.[2]?.link || "/notices"} className="bg-white dark:bg-zinc-900 p-8 rounded-2xl shadow-[0_4px_20px_rgb(0,0,0,0.05)] hover:shadow-[0_10px_40px_rgb(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-300 border border-slate-100 dark:border-zinc-800 group relative overflow-hidden flex flex-col items-center text-center">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#20387b] to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <div className="w-16 h-16 bg-slate-50 dark:bg-zinc-800 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#20387b] transition-colors duration-300 shadow-sm border border-slate-100 dark:border-zinc-700">
-              <svg className="w-8 h-8 text-[#20387b] group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-8 h-8 text-[#20387b] dark:text-blue-400 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
               </svg>
             </div>
@@ -294,7 +294,7 @@ const Home = () => {
                 })
               ) : (
                 <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl text-center border border-slate-100 dark:border-zinc-800">
-                  <p className="text-slate-500 font-medium">No upcoming events scheduled at the moment.</p>
+                  <p className="text-slate-500 dark:text-zinc-300 font-medium">No upcoming events scheduled at the moment.</p>
                 </div>
               )}
             </div>
@@ -328,17 +328,17 @@ const Home = () => {
                       <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-400 px-2 py-1 rounded">
                         {notice.category || 'Announcement'}
                       </span>
-                      <span className="text-xs font-semibold text-slate-400">{formatDate(notice.date)}</span>
+                      <span className="text-xs font-semibold text-slate-400 dark:text-zinc-400">{formatDate(notice.date)}</span>
                     </div>
                     <h4 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-1">{notice.title}</h4>
                     {notice.ref && (
-                      <div className="text-xs text-slate-500 font-mono">Ref: {notice.ref}</div>
+                      <div className="text-xs text-slate-500 dark:text-zinc-400 font-mono">Ref: {notice.ref}</div>
                     )}
                   </Link>
                 ))
               ) : (
                 <div className="bg-white dark:bg-zinc-900 p-8 rounded-2xl text-center border border-slate-100 dark:border-zinc-800">
-                  <p className="text-slate-500 font-medium">No recent notices available at this time.</p>
+                  <p className="text-slate-500 dark:text-zinc-300 font-medium">No recent notices available at this time.</p>
                 </div>
               )}
             </div>
