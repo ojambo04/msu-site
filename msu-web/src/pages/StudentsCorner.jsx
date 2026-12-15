@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useMarkdown } from '../hooks/useMarkdown';
+import { useContentIndex } from '../hooks/useContentIndex';
 import ResourceList from '../components/ResourceList';
 import TabNavigation from '../components/TabNavigation';
 import HeroBanner from '../components/HeroBanner';
@@ -11,32 +12,40 @@ const tabs = [
   { id: 'exams', label: 'Competitive Exams' },
 ];
 
+const resolveTab = (location) => {
+  const queryTab = new URLSearchParams(location.search).get('tab');
+  if (queryTab && tabs.some(t => t.id === queryTab)) return queryTab;
+  const hash = location.hash?.replace('#', '');
+  if (hash && tabs.some(t => t.id === hash)) return hash;
+  if (location.state?.tab && tabs.some(t => t.id === location.state.tab)) return location.state.tab;
+  return 'scholarships';
+};
+
 const StudentsCorner = () => {
   const { attributes: studentsData, loading: lStudents } = useMarkdown('students.md');
-  const { attributes: scholarshipsData, loading: lScholarships } = useMarkdown('scholarships.md');
+  const { data: scholarshipsData, loading: lScholarships } = useContentIndex('scholarships');
   const { attributes: jobsData, loading: lJobs } = useMarkdown('jobs.md');
   const { attributes: examsData, loading: lExams } = useMarkdown('exams.md');
   const location = useLocation();
+  const navigate = useNavigate();
 
   const loading = lStudents || lScholarships || lJobs || lExams;
 
-  const getInitialTab = () => {
-    const hash = location.hash?.replace('#', '');
-    if (hash && tabs.some(t => t.id === hash)) return hash;
-    const queryTab = new URLSearchParams(location.search).get('tab');
-    if (queryTab && tabs.some(t => t.id === queryTab)) return queryTab;
-    if (location.state?.tab && tabs.some(t => t.id === location.state.tab)) return location.state.tab;
-    return 'scholarships';
-  };
-
-  const [activeTab, setActiveTab] = useState(getInitialTab);
+  const [activeTab, setActiveTab] = useState(() => resolveTab(location));
 
   useEffect(() => {
-    const tabFromUrl = getInitialTab();
-    if (tabFromUrl) {
-      setActiveTab(tabFromUrl);
-    }
+    setActiveTab(resolveTab(location));
   }, [location]);
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    const params = new URLSearchParams(location.search);
+    params.set('tab', tabId);
+    navigate(
+      { pathname: location.pathname, search: `?${params.toString()}`, hash: '' },
+      { replace: true, state: { preserveScroll: true } }
+    );
+  };
 
   if (loading) {
     return (
@@ -46,7 +55,8 @@ const StudentsCorner = () => {
     );
   }
 
-  const scholarships = scholarshipsData?.scholarships || scholarshipsData?.items || studentsData?.scholarships || [];
+  const scholarshipYears = scholarshipsData?.years || [];
+  const scholarshipHeader = scholarshipsData?.header || null;
   const jobs = jobsData?.jobs || jobsData?.items || studentsData?.jobs || [];
   const exams = examsData?.exams || examsData?.items || studentsData?.exams || [];
 
@@ -56,7 +66,8 @@ const StudentsCorner = () => {
       title: "Students' Corner",
       subtitle: "Your central hub for scholarships, job vacancies, competitive exams, and entrance test schedules."
     },
-    scholarships,
+    scholarshipHeader,
+    scholarshipYears,
     jobs,
     exams,
   };
@@ -79,7 +90,7 @@ const StudentsCorner = () => {
 
       {/* Main Navigation - Floating Bar */}
       <div className="w-full max-w-6xl mx-auto px-4 mt-[-40px] relative z-10">
-        <TabNavigation tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
+        <TabNavigation tabs={tabs} activeTab={activeTab} onTabChange={handleTabChange} />
       </div>
 
       {/* Main Content Area */}

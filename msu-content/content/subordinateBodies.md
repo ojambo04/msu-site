@@ -6,6 +6,8 @@ header:
   bannerImage: ''
 bodies:
   - name: Mao Students' Union Imphal
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Imphal, Manipur
     description: Apex subordinate body overseeing student welfare, admissions, and institutional coordination in Imphal valley.
@@ -17,6 +19,8 @@ bodies:
     secretaryImage: ''
     secretaryPhone: +91 9436012345
   - name: Mao Students' Union Senapati
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Senapati DHQ, Manipur
     description: Apex subordinate body serving students in Senapati district headquarters and surrounding higher secondary institutions and Colleges in Senapati.
@@ -28,6 +32,8 @@ bodies:
     secretaryImage: /msu-content/images/3081.jpg
     secretaryPhone: 81309 73488
   - name: Mao Students' Union Kohima
+    motto: ''
+    establishedYear: ''
     zone: Nagaland
     location: Kohima, Nagaland
     description: Apex subordinate body coordinating academic guidance, student welfare, and regional liaison in Kohima.
@@ -39,6 +45,8 @@ bodies:
     secretaryImage: ''
     secretaryPhone: +91 9436098765
   - name: Mao Students' Union Dimapur
+    motto: ''
+    establishedYear: ''
     zone: Nagaland
     location: Dimapur, Nagaland
     description: Apex subordinate body representing and supporting Mao students across universities and colleges in Dimapur and Chümoukedima.

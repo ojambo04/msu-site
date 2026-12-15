@@ -271,6 +271,8 @@ collections:
             summary: "{{fields.name}} ({{fields.zone}})"
             fields:
               - { name: name, label: "Unit Name", widget: string }
+              - { name: motto, label: "Motto", widget: string, required: false }
+              - { name: establishedYear, label: "Established Year", widget: string, required: false }
               - { name: zone, label: "Zone / Region (e.g. Manipur, Nagaland, National)", widget: string }
               - { name: location, label: "Town / City / Location", widget: string, required: false }
               - { name: email, label: "Unit Email Address", widget: string, required: false }
@@ -317,6 +319,8 @@ collections:
             summary: "{{fields.name}} ({{fields.location}})"
             fields:
               - { name: name, label: "Body Name", widget: string }
+              - { name: motto, label: "Motto", widget: string, required: false }
+              - { name: establishedYear, label: "Established Year", widget: string, required: false }
               - { name: zone, label: "Zone / State (e.g. Manipur, Nagaland)", widget: string }
               - { name: location, label: "Town / City / Location", widget: string, required: false }
               - { name: description, label: "Description / Purpose", widget: text, required: false }
@@ -486,7 +490,6 @@ collections:
             label: "Header & Hero Banner"
             widget: object
             fields:
-              - { name: tag, label: "Tag / Category", widget: string }
               - { name: title, label: "Title", widget: string }
               - { name: subtitle, label: "Subtitle", widget: text }
               - name: bannerImage
@@ -498,25 +501,15 @@ collections:
                 required: false
 
       - name: scholarships
-        label: "Scholarships Directory"
+        label: "Scholarships Header"
         file: msu-content/content/scholarships.md
         fields:
           - name: header
             label: "Header"
             widget: object
             fields:
-              - { name: tag, label: "Tag / Category", widget: string }
               - { name: title, label: "Title", widget: string }
               - { name: subtitle, label: "Subtitle", widget: text }
-          - name: scholarships
-            label: "Scholarships"
-            widget: list
-            fields:
-              - { name: title, label: "Scholarship Title", widget: string }
-              - { name: description, label: "Description", widget: text }
-              - { name: provider, label: "Provider / Agency", widget: string }
-              - { name: deadline, label: "Application Deadline", widget: string }
-              - { name: link, label: "Application Link", widget: string }
 
       - name: jobs
         label: "Job Vacancies"
@@ -526,7 +519,6 @@ collections:
             label: "Header"
             widget: object
             fields:
-              - { name: tag, label: "Tag / Category", widget: string }
               - { name: title, label: "Title", widget: string }
               - { name: subtitle, label: "Subtitle", widget: text }
           - name: jobs
@@ -547,7 +539,6 @@ collections:
             label: "Header"
             widget: object
             fields:
-              - { name: tag, label: "Tag / Category", widget: string }
               - { name: title, label: "Title", widget: string }
               - { name: subtitle, label: "Subtitle", widget: text }
           - name: exams
@@ -563,6 +554,42 @@ collections:
               - { name: openingDate, label: "Opening Date", widget: string }
               - { name: closingDate, label: "Closing Date", widget: string }
               - { name: link, label: "Official Portal URL", widget: string }
+
+  # ==========================================================================
+  # SCHOLARSHIP RECORDS BY YEAR (/students?tab=scholarships)
+  # ==========================================================================
+  - name: scholarships_years
+    label: "Scholarship Records (Year-wise)"
+    label_singular: "Scholarship Year"
+    folder: msu-content/content/scholarships
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}"
+    summary: "Year {{fields.year}}"
+    fields:
+      - { name: year, label: "Year (e.g. 2026)", widget: string }
+      - name: records
+        label: "Recipients & Sponsors"
+        widget: list
+        summary: "{{fields.school}} — {{fields.recipient}}"
+        fields:
+          - { name: school, label: "School", widget: string }
+          - { name: recipient, label: "Recipient Name", widget: string, required: false }
+          - { name: sponsor, label: "Sponsor", widget: string, required: false }
+      - name: felicitationImages
+        label: "Felicitation Images (Optional)"
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - name: image
+            label: "Photo"
+            widget: image
+            media_folder: /msu-content/images
+            public_folder: /msu-content/images
+            choose_url: true
+          - { name: caption, label: "Caption (Optional)", widget: string, required: false }
 
   # ==========================================================================
   # 7. CONTACT & SECRETARIAT PAGE (/contact)

@@ -7,9 +7,13 @@ import { useLocation } from 'react-router-dom';
  */
 const ScrollToTop = () => {
   const location = useLocation();
-  const { pathname, hash, search, key } = location;
+  const { pathname, hash, search, key, state } = location;
 
   useEffect(() => {
+    if (state?.preserveScroll) {
+      return;
+    }
+
     // If a hash anchor is provided (e.g. #hall-of-fame or #scholarships)
     if (hash) {
       const targetId = hash.replace('#', '');
@@ -42,7 +46,7 @@ const ScrollToTop = () => {
       left: 0,
       behavior: 'instant',
     });
-  }, [pathname, hash, search, key]);
+  }, [pathname, hash, search, key, state]);
 
   return null;
 };

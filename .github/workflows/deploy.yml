@@ -7,6 +7,7 @@ on:
       - 'msu-content/content/events/**'
       - 'msu-content/content/notices/**'
       - 'msu-content/content/leadership/**'
+      - 'msu-content/content/scholarships/**'
       - 'msu-web/**'
       - 'scripts/**'
       - '.github/workflows/deploy.yml'
@@ -45,6 +46,7 @@ jobs:
               - 'msu-content/content/events/**'
               - 'msu-content/content/notices/**'
               - 'msu-content/content/leadership/**'
+              - 'msu-content/content/scholarships/**'
               - 'scripts/**'
             web:
               - 'msu-web/**'

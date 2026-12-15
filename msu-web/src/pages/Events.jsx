@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useContentIndex } from '../hooks/useContentIndex';
 import { getEffectiveEventStatus } from '../utils/eventStatus';
 import EventList from '../components/EventList';
@@ -20,11 +20,22 @@ const resolveTab = (location) => {
 const Events = () => {
   const { data, loading } = useContentIndex('events');
   const location = useLocation();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
 
   useEffect(() => {
     setActiveTab(resolveTab(location));
   }, [location]);
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    const params = new URLSearchParams(location.search);
+    params.set('tab', tabId);
+    navigate(
+      { pathname: location.pathname, search: `?${params.toString()}`, hash: '' },
+      { replace: true, state: { preserveScroll: true } }
+    );
+  };
 
   if (loading) {
     return (
@@ -70,7 +81,7 @@ const Events = () => {
             { id: 'past', label: 'Past Events' },
           ]} 
           activeTab={activeTab} 
-          onTabChange={setActiveTab} 
+          onTabChange={handleTabChange} 
         />
       </div>
 

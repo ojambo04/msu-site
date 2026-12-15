@@ -193,5 +193,38 @@ writeIndex(join(leadershipDir, 'index.json'), {
   tenures: allTenures,
 });
 
+// ─── Scholarships (Year-wise) ────────────────────────────────────────────────
+
+const scholarshipsDir = join(contentRoot, 'scholarships');
+
+let scholarshipsHeader = {
+  title: 'Scholarships',
+  subtitle: 'Directory of scholarship recipients and sponsors across schools.',
+};
+const scholarshipsHeaderPaths = [
+  join(contentRoot, 'scholarships.md'),
+  join(scholarshipsDir, 'header.md'),
+];
+for (const p of scholarshipsHeaderPaths) {
+  if (existsSync(p)) {
+    const { data } = matter(readFileSync(p, 'utf-8'));
+    if (data.header) {
+      scholarshipsHeader = data.header;
+      break;
+    }
+  }
+}
+
+const allScholarshipYears = readEntries(scholarshipsDir).sort((a, b) => {
+  const ya = String(a.year || a.slug || '');
+  const yb = String(b.year || b.slug || '');
+  return yb.localeCompare(ya, undefined, { numeric: true });
+});
+
+writeIndex(join(scholarshipsDir, 'index.json'), {
+  header: scholarshipsHeader,
+  years: allScholarshipYears,
+});
+
 console.log('[build-index] Done.');
 

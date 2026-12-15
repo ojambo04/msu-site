@@ -6,6 +6,8 @@ header:
   bannerImage: ''
 units:
   - name: Pudunamei Youth and Students' Organisation
+    motto: 'Progress & Prosper'
+    establishedYear: '1950'
     zone: Manipur
     location: Pudunamei Village, Manipur
     email: ''
@@ -16,6 +18,8 @@ units:
     secretaryImage: /msu-content/images/2823.jpg
     secretaryPhone: +91 9876543210
   - name: Maopungdong Student Union
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -26,6 +30,8 @@ units:
     secretaryImage: /msu-content/images/2810.jpg
     secretaryPhone: '+919612449588'
   - name: Chakremei Students' Union
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -36,6 +42,8 @@ units:
     secretaryImage: /msu-content/images/2577.jpg
     secretaryPhone: '9863868813'
   - name: Charanghomei Students' Union
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -46,6 +54,8 @@ units:
     secretaryImage: /msu-content/images/2626.jpg
     secretaryPhone: '6009363958'
   - name: Kalinamei Youth & Students Organisation
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -56,6 +66,8 @@ units:
     secretaryImage: /msu-content/images/2817.jpg
     secretaryPhone: '6909294503'
   - name: Punanamei Youth and Students' Organisation
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -66,6 +78,8 @@ units:
     secretaryImage: /msu-content/images/2899.jpg
     secretaryPhone: '8586029850'
   - name: Robve Solephe Youth & Student Organization
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -76,6 +90,8 @@ units:
     secretaryImage: /msu-content/images/3057.jpg
     secretaryPhone: '8974771461'
   - name: Song Song Youth & Students' Organisation
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -86,6 +102,8 @@ units:
     secretaryImage: /msu-content/images/3025.jpg
     secretaryPhone: '7005681930'
   - name: Makhan Khullen Student Union
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''
@@ -96,6 +114,8 @@ units:
     secretaryImage: /msu-content/images/3059.jpg
     secretaryPhone: '9366509581'
   - name: Chakumai Students Union
+    motto: ''
+    establishedYear: ''
     zone: Manipur
     location: Mao
     email: ''

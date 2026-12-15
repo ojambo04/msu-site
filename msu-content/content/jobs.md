@@ -1,6 +1,5 @@
 ---
 header:
-  tag: "CAREER OPPORTUNITIES"
   title: "Job Vacancies"
   subtitle: "Latest employment notifications, government recruitments, and public sector job openings."
 

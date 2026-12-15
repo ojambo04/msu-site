@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Calendar, ChevronDown } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Calendar } from 'lucide-react';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { useContentIndex } from '../hooks/useContentIndex';
 import TabNavigation from '../components/TabNavigation';
+import SelectDropdown from '../components/SelectDropdown';
 import ExecutiveLeaders from '../components/ExecutiveLeaders';
 import OfficeBearers from '../components/OfficeBearers';
 import ConstituentUnits from '../components/ConstituentUnits';
@@ -16,31 +17,39 @@ const tabs = [
   { id: 'bodies', label: '4 Subordinate Bodies & Cells' }
 ];
 
+const resolveTab = (location) => {
+  const queryTab = new URLSearchParams(location.search).get('tab');
+  if (queryTab && tabs.some(t => t.id === queryTab)) return queryTab;
+  const hash = location.hash?.replace('#', '');
+  if (hash && tabs.some(t => t.id === hash)) return hash;
+  if (location.state?.tab && tabs.some(t => t.id === location.state.tab)) return location.state.tab;
+  return 'executive';
+};
+
 const Leadership = () => {
   const { data: execData, loading: lExec } = useContentIndex('leadership');
   const { attributes: unitsData, loading: lUnits } = useMarkdown('constituentUnits.md');
   const { attributes: bodiesData, loading: lBodies } = useMarkdown('subordinateBodies.md');
   const location = useLocation();
+  const navigate = useNavigate();
 
   const loading = lExec || lUnits || lBodies;
 
-  const getInitialTab = () => {
-    const hash = location.hash?.replace('#', '');
-    if (hash && tabs.some(t => t.id === hash)) return hash;
-    const queryTab = new URLSearchParams(location.search).get('tab');
-    if (queryTab && tabs.some(t => t.id === queryTab)) return queryTab;
-    if (location.state?.tab && tabs.some(t => t.id === location.state.tab)) return location.state.tab;
-    return 'executive';
-  };
-
-  const [activeTab, setActiveTab] = useState(getInitialTab);
+  const [activeTab, setActiveTab] = useState(() => resolveTab(location));
 
   useEffect(() => {
-    const tabFromUrl = getInitialTab();
-    if (tabFromUrl) {
-      setActiveTab(tabFromUrl);
-    }
+    setActiveTab(resolveTab(location));
   }, [location]);
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    const params = new URLSearchParams(location.search);
+    params.set('tab', tabId);
+    navigate(
+      { pathname: location.pathname, search: `?${params.toString()}`, hash: '' },
+      { replace: true, state: { preserveScroll: true } }
+    );
+  };
 
   // Normalize tenures list (supports both new `tenures` array and legacy flat structure)
   const tenuresList = useMemo(() => {
@@ -112,7 +121,7 @@ const Leadership = () => {
 
       {/* Main Navigation - Floating Bar */}
       <div className="w-full max-w-6xl mx-auto px-4 mt-[-40px] relative z-10">
-        <TabNavigation tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
+        <TabNavigation tabs={tabs} activeTab={activeTab} onTabChange={handleTabChange} />
       </div>
 
       {/* Content Rendering based on Active Tab */}
@@ -148,24 +157,20 @@ const Leadership = () => {
                 </div>
 
                 {/* Tenure Dropdown */}
-                <div className="relative shrink-0">
-                  <label htmlFor="tenure-select" className="sr-only">
-                    Select Executive Council Tenure
-                  </label>
-                  <select
-                    id="tenure-select"
-                    value={displayedCouncil.tenure}
-                    onChange={(e) => setSelectedTenure(e.target.value)}
-                    className="appearance-none w-full sm:w-56 pl-4 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs md:text-sm font-semibold text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-[#20387b] dark:focus:border-blue-500 focus:ring-2 focus:ring-[#20387b]/10 cursor-pointer transition-all"
-                  >
-                    {tenuresList.map((item) => (
-                      <option key={item.tenure} value={item.tenure}>
-                        {item.tenure} {item.isActive ? '(Active)' : '(Past)'}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-                </div>
+                <SelectDropdown
+                  id="tenure-select"
+                  label="Select Executive Council Tenure"
+                  value={displayedCouncil.tenure}
+                  onChange={setSelectedTenure}
+                  icon={Calendar}
+                  className="w-full sm:w-72"
+                  options={tenuresList.map((item) => ({
+                    value: item.tenure,
+                    label: item.tenure,
+                    badge: item.isActive ? 'Active' : 'Past',
+                    badgeTone: item.isActive ? 'emerald' : 'amber',
+                  }))}
+                />
               </div>
             </div>
 

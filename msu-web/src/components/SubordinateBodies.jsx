@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Building2 } from 'lucide-react';
+import { Mail, MapPin, Building2, Calendar, Quote } from 'lucide-react';
 import OfficerProfile from './OfficerProfile';
 
 const SubordinateBodies = ({ bodies = [] }) => {
@@ -93,9 +93,18 @@ const SubordinateBodies = ({ bodies = [] }) => {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#20387b] via-blue-600 to-amber-500"></div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <span className="text-[11px] font-bold text-[#20387b] dark:text-blue-300 tracking-wider uppercase px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/50">
-            {activeBody.zone || 'Apex Body'}
-          </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-[11px] font-bold text-[#20387b] dark:text-blue-300 tracking-wider uppercase px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/50">
+              {activeBody.zone || 'Apex Body'}
+            </span>
+
+            {activeBody.establishedYear && (
+              <span className="text-xs md:text-sm text-slate-500 dark:text-zinc-400 font-medium inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                <span>Est. {activeBody.establishedYear}</span>
+              </span>
+            )}
+          </div>
 
           {activeBody.location && (
             <span className="text-xs md:text-sm text-slate-500 dark:text-zinc-400 font-medium inline-flex items-center gap-1.5">
@@ -108,6 +117,15 @@ const SubordinateBodies = ({ bodies = [] }) => {
         <h3 className="text-xl md:text-2xl font-bold font-serif text-slate-900 dark:text-white leading-snug mb-2">
           {activeBody.name}
         </h3>
+
+        {activeBody.motto && (
+          <div className="flex items-start gap-2 mb-3 text-sm">
+            <Quote className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+            <p className="italic text-slate-600 dark:text-zinc-300 leading-relaxed">
+              "{activeBody.motto}"
+            </p>
+          </div>
+        )}
 
         {activeBody.description && (
           <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-6 max-w-3xl">

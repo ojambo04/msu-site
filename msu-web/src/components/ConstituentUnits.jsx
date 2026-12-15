@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, X, Mail, MapPin, Building2, ChevronDown } from 'lucide-react';
+import { Search, X, Mail, MapPin, Building2, ChevronDown, Calendar, Quote } from 'lucide-react';
 import OfficerProfile from './OfficerProfile';
 
 const ConstituentUnits = ({ units = [] }) => {
@@ -38,6 +38,8 @@ const ConstituentUnits = ({ units = [] }) => {
       return (
         matchesZone &&
         ((unit.name && unit.name.toLowerCase().includes(q)) ||
+          (unit.motto && unit.motto.toLowerCase().includes(q)) ||
+          (unit.establishedYear && String(unit.establishedYear).toLowerCase().includes(q)) ||
           (unit.location && unit.location.toLowerCase().includes(q)) ||
           (unit.zone && unit.zone.toLowerCase().includes(q)) ||
           (unit.president && unit.president.toLowerCase().includes(q)) ||
@@ -218,6 +220,13 @@ const ConstituentUnits = ({ units = [] }) => {
                         </span>
                       )}
 
+                      {unit.establishedYear && (
+                        <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium inline-flex items-center gap-1 shrink-0">
+                          <Calendar className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                          <span>Est. {unit.establishedYear}</span>
+                        </span>
+                      )}
+
                       {unit.email && (
                         <a
                           href={`mailto:${unit.email}`}
@@ -255,6 +264,15 @@ const ConstituentUnits = ({ units = [] }) => {
                 {/* Accordion Expanded Panel */}
                 {isExpanded && (
                   <div className="px-5 pb-5 pt-4 md:px-6 md:pb-6 border-t border-slate-100 dark:border-zinc-800/80 bg-slate-50/40 dark:bg-zinc-950/30 fade-in">
+                    {unit.motto && (
+                      <div className="mb-4 pb-3 border-b border-slate-200/70 dark:border-zinc-800/80 flex items-start gap-2 text-xs md:text-sm">
+                        <Quote className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <p className="italic text-slate-600 dark:text-zinc-300 leading-relaxed">
+                          "{unit.motto}"
+                        </p>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <OfficerProfile
                         role="President"

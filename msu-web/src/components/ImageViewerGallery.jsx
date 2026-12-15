@@ -44,7 +44,7 @@ import { getImageUrl } from '../utils/getFileUrl';
 const ImageViewerGallery = ({ 
   images = [], 
   title = 'Event Gallery', 
-  defaultMode = 'showcase', // 'showcase' (viewport fit) | 'grid'
+  defaultMode = 'grid', // 'showcase' (viewport fit) | 'grid'
   initialLimit = 6,
   className = '' 
 }) => {
@@ -391,7 +391,7 @@ const ImageViewerGallery = ({
           </div>
           <div>
             <h3 className="text-2xl font-bold font-serif text-slate-900 dark:text-white leading-tight">
-              Event Gallery
+              {title}
             </h3>
             <p className="text-xs text-slate-500 dark:text-zinc-400">
               {totalImages} {totalImages === 1 ? 'photo' : 'photos'} • Click to view full-screen

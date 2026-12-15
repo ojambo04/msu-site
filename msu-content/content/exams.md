@@ -1,6 +1,5 @@
 ---
 header:
-  tag: ACADEMIC & ENTRANCE
   title: Competitive Exams
   subtitle: Schedules, registration deadlines, and entrance examination portals for higher education and government service.
 exams:
