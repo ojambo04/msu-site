@@ -570,13 +570,21 @@ collections:
     fields:
       - { name: year, label: "Year (e.g. 2026)", widget: string }
       - name: records
-        label: "Recipients & Sponsors"
+        label: "School Recipients & Sponsors"
         widget: list
-        summary: "{{fields.school}} — {{fields.recipient}}"
+        summary: "{{fields.school}}"
         fields:
           - { name: school, label: "School", widget: string }
-          - { name: recipient, label: "Recipient Name", widget: string, required: false }
-          - { name: sponsor, label: "Sponsor", widget: string, required: false }
+          - name: recipients
+            label: "Recipients"
+            widget: list
+            required: false
+            field: { name: name, label: "Recipient Name", widget: string }
+          - name: sponsors
+            label: "Sponsors"
+            widget: list
+            required: false
+            field: { name: name, label: "Sponsor Name", widget: string }
       - name: felicitationImages
         label: "Felicitation Images (Optional)"
         widget: list

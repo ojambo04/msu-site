@@ -6,9 +6,11 @@ import SelectDropdown from './SelectDropdown';
 const normalizeStringList = (value) => {
   if (!value) return [];
   if (Array.isArray(value)) {
-    return value.map((v) => String(v).trim()).filter(Boolean);
+    return value
+      .map((v) => String(typeof v === 'object' && v !== null ? v.name || '' : v).trim())
+      .filter(Boolean);
   }
-  return [String(value).trim()].filter(Boolean);
+  return [String(typeof value === 'object' && value !== null ? value.name || '' : value).trim()].filter(Boolean);
 };
 
 const groupScholarshipsBySchool = (items = []) => {
