@@ -6,7 +6,7 @@ header:
   bannerImage: ''
 units:
   - name: Pudunamei Youth and Students' Organisation
-    motto: 'Progress & Prosper'
+    motto: Progress & Prosper
     establishedYear: '1950'
     zone: Manipur
     location: Pudunamei Village, Manipur
@@ -101,7 +101,7 @@ units:
     secretary: Mr. Ashihrii Lokho
     secretaryImage: /msu-content/images/3025.jpg
     secretaryPhone: '7005681930'
-  - name: Makhan Khullen Student Union
+  - name: Makhan Khullen Students' Union
     motto: ''
     establishedYear: ''
     zone: Manipur
