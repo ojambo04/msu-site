@@ -125,4 +125,28 @@ units:
     secretary: Mr. Kaihrii Charana
     secretaryImage: /msu-content/images/3031.jpg
     secretaryPhone: 93661 43185
+  - name: Kaibi Youth and Students' Organisation
+    motto: ''
+    establishedYear: ''
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Lohrii Loli
+    presidentImage: /msu-content/images/4738.jpg
+    presidentPhone: '8794967550'
+    secretary: Adakho Losii
+    secretaryImage: /msu-content/images/4739.jpg
+    secretaryPhone: ''
+  - name: New Makhan Student's Union
+    motto: ''
+    establishedYear: ''
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Kaihrii Asakho
+    presidentImage: /msu-content/images/4736.jpg
+    presidentPhone: '8413828895'
+    secretary: Leshikho David
+    secretaryImage: /msu-content/images/4737.jpg
+    secretaryPhone: ''
 ---
