@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   push:
     branches: [main]
@@ -56,11 +59,10 @@ jobs:
       # ── Phase 1: Rebuild content indexes ─────────────────────────────────
       # Runs only when events/notices .md files or the build script itself change.
       # .md files are fetched at runtime from GitHub, so no Vite rebuild is needed.
-      - name: Set up Node.js for scripts
-        if: steps.changes.outputs.content == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install script dependencies
         if: steps.changes.outputs.content == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
