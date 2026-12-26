@@ -6,7 +6,7 @@ header:
   bannerImage: ''
 bodies:
   - name: Mao Students' Union Imphal
-    motto: ''
+    motto: NA
     establishedYear: ''
     zone: Manipur
     location: Imphal, Manipur
