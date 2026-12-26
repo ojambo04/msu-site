@@ -81,6 +81,66 @@ hallOfFame:
       tenure: 1988-1989
       description: '.'
       image: ''
+    - name: A Hubert
+      tenure: 1983-1985
+      description: '.'
+      image: ''
+    - name: N Loli
+      tenure: 1978-1979
+      description: '.'
+      image: ''
+    - name: M Daikho
+      tenure: 1977-1978
+      description: '.'
+      image: ''
+    - name: S Puni
+      tenure: 1975-1976
+      description: '.'
+      image: ''
+    - name: Dominic Adani
+      tenure: 1973-1975
+      description: '.'
+      image: ''
+    - name: M Kaikho
+      tenure: 1971-1972
+      description: '.'
+      image: ''
+    - name: A Makabo
+      tenure: 1968-1970
+      description: '.'
+      image: ''
+    - name: N Adani
+      tenure: 1963-1964
+      description: '.'
+      image: ''
+    - name: Chamaikho Lohrii( Chaku)
+      tenure: 1961-1962
+      description: '.'
+      image: ''
+    - name: Ashihrii Apao
+      tenure: 1959-1960
+      description: '.'
+      image: ''
+    - name: Salo Kapanee
+      tenure: 1957-1958
+      description: '.'
+      image: ''
+    - name: M Kaikho
+      tenure: 1947-1949
+      description: '.'
+      image: ''
+    - name: N Salew
+      tenure: 1945-1946
+      description: '.'
+      image: ''
+    - name: N Modoli
+      tenure: 1938-1940
+      description: '.'
+      image: ''
+    - name: Athikho Daiho
+      tenure: 1933-1938
+      description: '.'
+      image: ''
   secretaries:
     - name: Mr. Shuli Chakre
       tenure: 2024 - 2025
