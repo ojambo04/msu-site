@@ -13,6 +13,74 @@ hallOfFame:
       tenure: '2019'
       description: '.'
       image: /msu-content/images/2458.jpg
+    - name: Mayili
+      tenure: 2017-2018
+      description: '.'
+      image: ''
+    - name: Ishmael
+      tenure: 2015-2016
+      description: '.'
+      image: ''
+    - name: Joseph Adani
+      tenure: 2013-2014
+      description: '.'
+      image: ''
+    - name: Able B
+      tenure: 2011-2012
+      description: '.'
+      image: ''
+    - name: Lokho Ozho
+      tenure: 2009-2010
+      description: '.'
+      image: ''
+    - name: H Athikho Bin
+      tenure: 2007-2008
+      description: '.'
+      image: ''
+    - name: K Pfokreni
+      tenure: 2004-2006
+      description: '.'
+      image: ''
+    - name: Adani Choro
+      tenure: 2002-2003
+      description: '.'
+      image: ''
+    - name: Ashuli
+      tenure: '2001'
+      description: '.'
+      image: ''
+    - name: Salew Lohrii
+      tenure: '2000'
+      description: '.'
+      image: ''
+    - name: Loli Lohrii (Killer)
+      tenure: 1998-1999
+      description: '.'
+      image: ''
+    - name: H Ozhu
+      tenure: 1996-1997
+      description: '.'
+      image: ''
+    - name: Mangali Kaisii
+      tenure: 1994-1995
+      description: '.'
+      image: ''
+    - name: Losii Kholi
+      tenure: 1992-1993
+      description: '.'
+      image: ''
+    - name: Puni Thesho
+      tenure: 1990-1991
+      description: '.'
+      image: ''
+    - name: Shuo Lokho
+      tenure: '1990'
+      description: '.'
+      image: ''
+    - name: Tasoni Lokho
+      tenure: 1988-1989
+      description: '.'
+      image: ''
   secretaries:
     - name: Mr. Shuli Chakre
       tenure: 2024 - 2025
