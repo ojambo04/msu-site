@@ -7,7 +7,7 @@ header:
 units:
   - name: Pudunamei Youth and Students' Organisation
     motto: Progress & Prosper
-    establishedYear: '1950'
+    establishedYear: '1956'
     zone: Manipur
     location: Pudunamei Village, Manipur
     email: ''
