@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import ImageModal from './ImageModal';
 import { getImageUrl } from '../utils/getFileUrl';
-import { getInitials } from '../utils/getInitials';
+import { getInitials, getAvatarColorClass } from '../utils/getInitials';
 
 const ExecutiveLeaders = ({ leaders }) => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -35,7 +35,7 @@ const ExecutiveLeaders = ({ leaders }) => {
                     className="w-full h-full object-cover rounded-[20px]"
                   />
                 ) : null}
-                <div className={`w-full h-full rounded-[20px] flex items-center justify-center font-serif font-extrabold text-3xl text-yellow-300 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm select-none border border-white/20 shadow-inner ${leader.image ? 'hidden' : ''}`}>
+                <div className={`w-full h-full rounded-[20px] flex items-center justify-center font-serif font-extrabold text-3xl select-none border border-white/20 shadow-inner ${getAvatarColorClass(leader.name)} ${leader.image ? 'hidden' : ''}`}>
                   {getInitials(leader.name)}
                 </div>
               </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Phone, User } from 'lucide-react';
 import ImageModal from './ImageModal';
 import { getImageUrl } from '../utils/getFileUrl';
-import { getInitials } from '../utils/getInitials';
+import { getInitials, getAvatarColorClass } from '../utils/getInitials';
 
 const OfficerProfile = ({ role, name, phone, image }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,7 +34,7 @@ const OfficerProfile = ({ role, name, phone, image }) => {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center font-serif font-bold text-base text-[#20387b] dark:text-blue-300 bg-gradient-to-br from-blue-50 to-slate-100 dark:from-zinc-800 dark:to-zinc-900 select-none">
+            <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-base select-none ${getAvatarColorClass(displayName)}`}>
               {initials}
             </div>
           )}

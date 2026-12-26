@@ -1,16 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { Quote } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import ImageModal from './ImageModal';
 import { getImageUrl } from '../utils/getFileUrl';
-import { getInitials } from '../utils/getInitials';
+import { getInitials, getAvatarColorClass } from '../utils/getInitials';
+
+const ITEMS_PER_PAGE = 9;
 
 const HallOfFame = ({ data }) => {
   const [activeTab, setActiveTab] = useState('presidents');
-  const [key, setKey] = useState(0); // Used to re-trigger animations on tab switch
+  const [currentPage, setCurrentPage] = useState(1);
+  const [key, setKey] = useState(0); // Used to re-trigger animations on tab/page switch
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [failedImages, setFailedImages] = useState(() => new Set());
+  const sectionRef = useRef(null);
 
   useEffect(() => {
+    setCurrentPage(1);
     setKey((prev) => prev + 1);
   }, [activeTab]);
 
@@ -19,6 +24,18 @@ const HallOfFame = ({ data }) => {
   const activeData = activeTab === 'presidents' ? data.presidents : data.secretaries;
 
   if (!activeData || activeData.length === 0) return null;
+
+  const totalPages = Math.max(1, Math.ceil(activeData.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedData = activeData.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+  const handlePageChange = (nextPage) => {
+    const clamped = Math.max(1, Math.min(nextPage, totalPages));
+    setCurrentPage(clamped);
+    setKey((prev) => prev + 1);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const markImageFailed = (itemKey) => {
     setFailedImages((prev) => {
@@ -29,7 +46,7 @@ const HallOfFame = ({ data }) => {
   };
 
   return (
-    <div className="w-full py-8">
+    <div ref={sectionRef} className="w-full py-8 scroll-mt-28">
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 gap-6">
         <div>
@@ -66,8 +83,8 @@ const HallOfFame = ({ data }) => {
 
       {/* Grid */}
       <div key={key} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        {activeData.map((person, index) => {
-          const itemKey = `${activeTab}-${index}`;
+        {paginatedData.map((person, index) => {
+          const itemKey = `${activeTab}-${startIdx + index}`;
           const canPreview = Boolean(person.image) && !failedImages.has(itemKey);
 
           return (
@@ -100,7 +117,7 @@ const HallOfFame = ({ data }) => {
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center font-serif font-bold text-xl text-white bg-gradient-to-br from-[#1e3a8a] via-[#152759] to-amber-600 select-none">
+                          <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-xl select-none ${getAvatarColorClass(person.name)}`}>
                             {getInitials(person.name)}
                           </div>
                         )}
@@ -132,6 +149,59 @@ const HallOfFame = ({ data }) => {
           );
         })}
       </div>
+
+      {totalPages > 1 && (
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 shadow-sm">
+          <p className="text-xs md:text-sm font-medium text-slate-500 dark:text-zinc-400">
+            Showing <span className="font-bold text-slate-800 dark:text-zinc-200">{startIdx + 1}</span>–
+            <span className="font-bold text-slate-800 dark:text-zinc-200">
+              {Math.min(startIdx + ITEMS_PER_PAGE, activeData.length)}
+            </span>{' '}
+            of <span className="font-bold text-slate-800 dark:text-zinc-200">{activeData.length}</span>{' '}
+            {activeTab === 'presidents' ? 'presidents' : 'secretaries'}
+          </p>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Prev</span>
+            </button>
+
+            <div className="flex items-center gap-1">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => handlePageChange(page)}
+                  aria-current={page === safePage ? 'page' : undefined}
+                  className={`w-9 h-9 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                    page === safePage
+                      ? 'bg-[#1e3a8a] text-white shadow-sm'
+                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <ImageModal
         imageUrl={selectedPerson?.image || null}

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import ImageModal from './ImageModal';
 import { getImageUrl } from '../utils/getFileUrl';
-import { getInitials } from '../utils/getInitials';
+import { getInitials, getAvatarColorClass } from '../utils/getInitials';
 
 const OfficeBearers = ({ bearers }) => {
   const [filter, setFilter] = useState('All');
@@ -66,7 +66,7 @@ const OfficeBearers = ({ bearers }) => {
                     className="w-full h-full object-cover"
                   />
                 ) : null}
-                <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-2xl text-[#20387b] dark:text-blue-300 bg-gradient-to-br from-blue-50 to-slate-100 dark:from-zinc-800 dark:to-zinc-900 select-none ${person.image ? 'hidden' : ''}`}>
+                <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-2xl select-none ${getAvatarColorClass(person.name)} ${person.image ? 'hidden' : ''}`}>
                   {getInitials(person.name)}
                 </div>
               </div>
