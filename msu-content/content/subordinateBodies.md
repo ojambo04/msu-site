@@ -31,19 +31,6 @@ bodies:
     secretary: Mr.  Leshihrii Lovingson
     secretaryImage: /msu-content/images/3081.jpg
     secretaryPhone: 81309 73488
-  - name: Mao Students' Union Kohima
-    motto: ''
-    establishedYear: ''
-    zone: Nagaland
-    location: Kohima, Nagaland
-    description: Apex subordinate body coordinating academic guidance, student welfare, and regional liaison in Kohima.
-    email: msu.kohima@gmail.com
-    president: President Name
-    presidentImage: ''
-    presidentPhone: +91 9863098765
-    secretary: Secretary Name
-    secretaryImage: ''
-    secretaryPhone: +91 9436098765
   - name: Mao Students' Union Dimapur
     motto: ''
     establishedYear: ''
