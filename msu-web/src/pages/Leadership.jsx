@@ -13,8 +13,8 @@ import HeroBanner from '../components/HeroBanner';
 
 const tabs = [
   { id: 'executive', label: 'Central Executive Leadership' },
-  { id: 'units', label: '27 Constituent Units & Branches' },
-  { id: 'bodies', label: '4 Subordinate Bodies & Cells' }
+  { id: 'units', label: 'Constituent Units & Branches' },
+  { id: 'bodies', label: 'Subordinate Bodies & Cells' }
 ];
 
 const resolveTab = (location) => {
@@ -102,15 +102,15 @@ const Leadership = () => {
   const currentHeader = activeTab === 'units'
     ? unitsData?.header || { title: '27 Constituent Units & Branches', subtitle: 'Regional and institutional constituent units of Mao Students\' Union.' }
     : activeTab === 'bodies'
-    ? bodiesData?.header || { title: '4 Subordinate Bodies & Cells', subtitle: 'Specialized constitutional commissions, boards, and councils under MSU.' }
-    : execHeader || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
+      ? bodiesData?.header || { title: '4 Subordinate Bodies & Cells', subtitle: 'Specialized constitutional commissions, boards, and councils under MSU.' }
+      : execHeader || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
 
   return (
     <div className="w-full flex flex-col items-center pb-20 bg-slate-50 dark:bg-zinc-950 min-h-screen fade-in">
-      
-      <HeroBanner 
-        title={currentHeader.title || 'Executive Council'} 
-        subtitle={currentHeader.subtitle} 
+
+      <HeroBanner
+        title={currentHeader.title || 'Executive Council'}
+        subtitle={currentHeader.subtitle}
         bannerImage={currentHeader?.bannerImage || currentHeader?.image || execHeader?.bannerImage}
       />
 
@@ -178,7 +178,7 @@ const Leadership = () => {
             <OfficeBearers key={`bearers-${displayedCouncil.tenure}`} bearers={displayedCouncil.officeBearers} />
           </div>
         )}
-        
+
         {activeTab === 'units' && (
           <div className="fade-in">
             <ConstituentUnits units={unitsList} />
