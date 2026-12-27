@@ -1,13 +1,13 @@
 ---
 header:
   tag: REGIONAL & INSTITUTIONAL DIRECTORY
-  title: 27 Constituent Units & Branches
+  title: Constituent Units & Branches
   subtitle: Official directory of institutional and regional constituent units representing Mao students across Manipur, Nagaland, Assam, and major Indian cities.
   bannerImage: ''
 units:
   - name: Pudunamei Youth and Students' Organisation
     motto: Progress & Prosper
-    establishedYear: '1956'
+    establishedYear: '1950'
     zone: Manipur
     location: Pudunamei Village, Manipur
     email: ''
