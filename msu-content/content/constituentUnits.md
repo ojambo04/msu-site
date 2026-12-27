@@ -148,5 +148,17 @@ units:
     presidentPhone: '8413828895'
     secretary: Leshikho David
     secretaryImage: /msu-content/images/4737.jpg
-    secretaryPhone: ''
+    secretaryPhone: '7085645750'
+  - name: Tadubi Youth and Students' Organisation
+    motto: Forward in Unity
+    establishedYear: '1971'
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: R. Kajikho
+    presidentImage: /msu-content/images/6682.jpg
+    presidentPhone: '8787745856'
+    secretary: H. Kaikho
+    secretaryImage: /msu-content/images/6685.jpg
+    secretaryPhone: '9366460991'
 ---
