@@ -6,18 +6,18 @@ header:
   bannerImage: ''
 bodies:
   - name: Mao Students' Union Imphal
-    motto: NA
+    motto: ''
     establishedYear: ''
     zone: Manipur
     location: Imphal, Manipur
     description: Apex subordinate body overseeing student welfare, admissions, and institutional coordination in Imphal valley.
     email: msu.imphal@gmail.com
-    president: President Name
-    presidentImage: /msu-content/images/profile_1.png
-    presidentPhone: +91 9862012345
-    secretary: Secretary Name
-    secretaryImage: ''
-    secretaryPhone: +91 9436012345
+    president: Mulee Ariina
+    presidentImage: /msu-content/images/3340.jpg
+    presidentPhone: '8884264214'
+    secretary: Adahrii Pfozeh
+    secretaryImage: /msu-content/images/3343.jpg
+    secretaryPhone: '7005280683'
   - name: Mao Students' Union Senapati
     motto: ''
     establishedYear: ''
@@ -51,10 +51,23 @@ bodies:
     location: Dimapur, Nagaland
     description: Apex subordinate body representing and supporting Mao students across universities and colleges in Dimapur and Chümoukedima.
     email: msu.dimapur@gmail.com
-    president: President Name
+    president: Samuel Kape
     presidentImage: ''
     presidentPhone: +91 9774011223
     secretary: Secretary Name
     secretaryImage: ''
     secretaryPhone: +91 9615011223
+  - name: Mao Students' Union Kohima
+    motto: ''
+    establishedYear: ''
+    zone: Nagaland
+    location: Kohima
+    description: ''
+    email: ''
+    president: Marükho Pfozhe
+    presidentImage: /msu-content/images/4743.jpg
+    presidentPhone: '8416000662'
+    secretary: Krecheni Krechena
+    secretaryImage: /msu-content/images/4740.jpg
+    secretaryPhone: 87942 50933
 ---
