@@ -2,7 +2,7 @@
 header:
   title: About the Union
   subtitle: Founded in 1933 with the enduring motto, 'Sacrifice and Progress'. Discover our rich history and our legendary leaders.
-  bannerImage: ''
+  bannerImage: /msu-content/images/6750.jpg
   constitutionPdf: constitution.pdf
 mission:
   title: Our Mission
