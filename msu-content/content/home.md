@@ -15,9 +15,9 @@ secretariat:
   location: Tadubi Sub-Division & Senapati, Manipur
   stats:
     - value: '-'
-      label: CONSTITUENT<br />UNITS
+      label: _
     - value: '-'
-      label: SUBORDINATE<br />BODIES
+      label: _
 features:
   - title: Leadership
     description: Meet the Executive Council and Constituent Units leading our union forward.
