@@ -1,7 +1,7 @@
 ---
 header:
   tag: REGIONAL APEX BODIES
-  title: 4 Subordinate Bodies
+  title: Subordinate Bodies
   subtitle: Official directory of the four apex subordinate bodies of the Mao Students' Union across Imphal, Senapati, Kohima, and Dimapur.
   bannerImage: ''
 bodies:
