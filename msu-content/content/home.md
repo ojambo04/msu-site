@@ -13,11 +13,6 @@ hero:
 secretariat:
   title: CENTRAL SECRETARIAT
   location: Tadubi Sub-Division & Senapati, Manipur
-  stats:
-    - value: Motto
-      label: Sacrifice and Progress
-    - value: ESTD
-      label: '1933'
 features:
   - title: Leadership
     description: Meet the Executive Council and Constituent Units leading our union forward.

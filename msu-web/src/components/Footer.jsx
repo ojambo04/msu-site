@@ -5,8 +5,10 @@ import { getFileUrl, openPdfInNewTab } from '../utils/getFileUrl';
 
 const Footer = () => {
   const { attributes: aboutData } = useMarkdown('about.md');
+  const { attributes: contactData } = useMarkdown('contact.md');
   const constitutionPath = aboutData?.header?.constitutionPdf || 'constitution.pdf';
   const constitutionPdf = getFileUrl(constitutionPath);
+  const helpline = contactData?.helpline || '+91 94360 88201';
 
   return (
     <footer className="mt-auto flex flex-col w-full">
@@ -54,7 +56,7 @@ const Footer = () => {
               </li>
               <li><Link to="/students#scholarships" className="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-2"><span className="text-xs">›</span> MSU Scholarship Scheme</Link></li>
               <li><Link to="/about#hall-of-fame" className="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-2"><span className="text-xs">›</span> Past Presidents Hall of Fame</Link></li>
-              <li><Link to="/leadership#units" className="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-2"><span className="text-xs">›</span> 27 Constituent Units Directory</Link></li>
+              <li><Link to="/leadership#units" className="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-2"><span className="text-xs">›</span> Constituent Units Directory</Link></li>
               <li><Link to="/contact" className="text-sm text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-2"><span className="text-xs">›</span> Suggestion & Feedback Box</Link></li>
             </ul>
           </div>
@@ -69,7 +71,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <span className="text-amber-500">📞</span>
-                <span className="text-sm text-slate-400">+91 94360 88201 / +91 98625 77140</span>
+                <span className="text-sm text-slate-400">{helpline}</span>
               </li>
               <li className="flex items-center gap-3">
                 <span className="text-amber-500">✉️</span>
@@ -86,11 +88,11 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-bold mb-6 text-sm tracking-widest uppercase">Location Map</h4>
             <div className="w-full h-40 md:h-full min-h-[160px] max-h-[220px] rounded-xl overflow-hidden border border-slate-700/50">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.3546755498877!2d94.1378875!3d25.539088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3748cdb8c7c7f3b5%3A0x6b8f395f87b38c29!2sTadubi%2C%20Manipur%20795104!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                className="w-full h-full border-0 filter opacity-80 hover:opacity-100 transition-opacity" 
-                allowFullScreen="" 
-                loading="lazy" 
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.3546755498877!2d94.1378875!3d25.539088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3748cdb8c7c7f3b5%3A0x6b8f395f87b38c29!2sTadubi%2C%20Manipur%20795104!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                className="w-full h-full border-0 filter opacity-80 hover:opacity-100 transition-opacity"
+                allowFullScreen=""
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="MSU Headquarters Map"
               ></iframe>

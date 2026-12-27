@@ -75,17 +75,6 @@ const Home = () => {
                 <h3 className="text-xl font-bold text-white font-serif tracking-widest text-center">{homeData?.secretariat?.title || 'CENTRAL SECRETARIAT'}</h3>
                 <p className="text-amber-500 italic font-serif text-center mt-1.5 font-medium text-[15px]">{homeData?.secretariat?.location || 'Tadubi Sub-Division & Senapati, Manipur'}</p>
               </div>
-
-              <div className="grid grid-cols-2 gap-3 mt-2">
-                <div className="bg-[#15203c] rounded-xl p-4 text-center border border-slate-800 shadow-inner">
-                  <div className="text-3xl font-black text-amber-500 mb-1">{homeData?.secretariat?.stats?.[0]?.value || '27'}</div>
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed" dangerouslySetInnerHTML={{ __html: homeData?.secretariat?.stats?.[0]?.label || 'CONSTITUENT<br />UNITS' }}></div>
-                </div>
-                <div className="bg-[#15203c] rounded-xl p-4 text-center border border-slate-800 shadow-inner">
-                  <div className="text-3xl font-black text-amber-500 mb-1">{homeData?.secretariat?.stats?.[1]?.value || '4'}</div>
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed" dangerouslySetInnerHTML={{ __html: homeData?.secretariat?.stats?.[1]?.label || 'SUBORDINATE<br />BODIES' }}></div>
-                </div>
-              </div>
             </div>
           </div>
 

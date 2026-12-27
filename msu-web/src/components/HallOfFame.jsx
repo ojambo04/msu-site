@@ -98,7 +98,7 @@ const HallOfFame = ({ data }) => {
 
               <div className="relative z-10 flex flex-col h-full">
                 {/* Header: Image + Basic Info */}
-                <div className="flex items-center gap-5 mb-6">
+                <div className={`flex items-center gap-5 ${person.description?.trim() ? 'mb-6' : ''}`}>
                   <div className="relative shrink-0">
                     <div className="absolute inset-0 bg-primary/20 rounded-full blur-md group-hover:blur-xl transition-all duration-500"></div>
                     <div
@@ -135,15 +135,17 @@ const HallOfFame = ({ data }) => {
                 </div>
 
                 {/* Quote Area */}
-                <div className="relative flex-1 flex mt-2">
-                  <div className="flex flex-col items-center mr-4 shrink-0 mt-1">
-                    <Quote className="w-5 h-5 text-slate-300 dark:text-zinc-600 transform rotate-180 group-hover:text-[#1e3a8a] dark:group-hover:text-amber-500 transition-colors duration-500 fill-current" />
-                    <div className="w-[2px] flex-1 bg-slate-200 dark:bg-zinc-800 mt-2 rounded-full group-hover:bg-[#1e3a8a]/40 dark:group-hover:bg-amber-500/40 transition-colors duration-500"></div>
+                {person.description?.trim() && (
+                  <div className="relative flex-1 flex mt-2">
+                    <div className="flex flex-col items-center mr-4 shrink-0 mt-1">
+                      <Quote className="w-5 h-5 text-slate-300 dark:text-zinc-600 transform rotate-180 group-hover:text-[#1e3a8a] dark:group-hover:text-amber-500 transition-colors duration-500 fill-current" />
+                      <div className="w-[2px] flex-1 bg-slate-200 dark:bg-zinc-800 mt-2 rounded-full group-hover:bg-[#1e3a8a]/40 dark:group-hover:bg-amber-500/40 transition-colors duration-500"></div>
+                    </div>
+                    <p className="text-sm md:text-base text-slate-600 dark:text-zinc-400 italic leading-relaxed">
+                      {person.description.trim().replace(/^"|"$/g, '')}
+                    </p>
                   </div>
-                  <p className="text-sm md:text-base text-slate-600 dark:text-zinc-400 italic leading-relaxed">
-                    {person.description.replace(/^"|"$/g, '')}
-                  </p>
-                </div>
+                )}
               </div>
             </div>
           );
