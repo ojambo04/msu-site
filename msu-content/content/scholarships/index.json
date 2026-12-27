@@ -12,7 +12,7 @@
         {
           "school": "Asufii Christian School",
           "recipients": [
-            "."
+            "Lokho Neli"
           ],
           "sponsors": [
             "MSU Central Executive"
@@ -21,7 +21,7 @@
         {
           "school": "Don Bosco Higher Secondary School Punanamei",
           "recipients": [
-            "."
+            "Kreni Chiithuzhiio"
           ],
           "sponsors": [
             "."
@@ -30,7 +30,7 @@
         {
           "school": "Okai Academy",
           "recipients": [
-            "."
+            "Krelo Manini"
           ],
           "sponsors": [
             "."
@@ -38,52 +38,72 @@
         },
         {
           "school": "Sophia English School",
-          "recipients": [],
+          "recipients": [
+            "Athilo Chiithuzhiiphro"
+          ],
           "sponsors": []
         },
         {
           "school": "Nazareth Residential School",
-          "recipients": [],
+          "recipients": [
+            "Opayini Phimu"
+          ],
           "sponsors": []
         },
         {
           "school": "St. Joseph Higher Secondary School Tadubi",
-          "recipients": [],
+          "recipients": [
+            "Pfokrehrii Asha-a"
+          ],
           "sponsors": []
         },
         {
           "school": "St. Joseph School Shajouba",
-          "recipients": [],
+          "recipients": [
+            "Komuo Asakho"
+          ],
           "sponsors": []
         },
         {
           "school": "Baptist High School",
-          "recipients": [],
+          "recipients": [
+            "Oziio Maheo"
+          ],
           "sponsors": []
         },
         {
           "school": "Mount Gibeon Higher Secondary School",
-          "recipients": [],
+          "recipients": [
+            "Athili Otayine"
+          ],
           "sponsors": []
         },
         {
           "school": "St. Xavier's High School, Makhan",
-          "recipients": [],
+          "recipients": [
+            "James Marikho"
+          ],
           "sponsors": []
         },
         {
           "school": "Isiiphi Education Centre School",
-          "recipients": [],
+          "recipients": [
+            "Abel Lodziine"
+          ],
           "sponsors": []
         },
         {
           "school": "Don Bosco School Maogate",
-          "recipients": [],
+          "recipients": [
+            "Hepuni"
+          ],
           "sponsors": []
         },
         {
           "school": "St. Peter School Maopungdong",
-          "recipients": [],
+          "recipients": [
+            "Thohrii Rakuyia"
+          ],
           "sponsors": []
         }
       ],
