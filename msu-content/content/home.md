@@ -14,9 +14,9 @@ secretariat:
   title: CENTRAL SECRETARIAT
   location: Tadubi Sub-Division & Senapati, Manipur
   stats:
-    - value: '.'
+    - value: '-'
       label: CONSTITUENT<br />UNITS
-    - value: '.'
+    - value: '-'
       label: SUBORDINATE<br />BODIES
 features:
   - title: Leadership
