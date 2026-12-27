@@ -5,5 +5,17 @@
     "subtitle": "Verify official circulars, download press kits, access event schedules, and stay informed on scholarship notifications.",
     "bannerImage": ""
   },
-  "notices": []
+  "notices": [
+    {
+      "slug": "2026-12-21-notice",
+      "hasBody": false,
+      "ref": "MSU/NOTICE/2026/21-12",
+      "category": "Official Circular",
+      "urgent": false,
+      "date": "2026-12-21T00:00:00.000Z",
+      "title": "Notice",
+      "snippet": "-",
+      "file": "/msu-content/files/IMG-20261227-WA0001.jpg"
+    }
+  ]
 }
