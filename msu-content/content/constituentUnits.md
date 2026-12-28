@@ -173,4 +173,16 @@ units:
     secretary: Asohrii Piku
     secretaryImage: /msu-content/images/6688.jpg
     secretaryPhone: '7005016811'
+  - name: Makhan Lovadziingho Students' Union
+    motto: Strive for Progress
+    establishedYear: '2002'
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: A Etsiiyio
+    presidentImage: ''
+    presidentPhone: '8527983606'
+    secretary: Pf. Junio
+    secretaryImage: /msu-content/images/6790.jpg
+    secretaryPhone: '8798538425'
 ---
