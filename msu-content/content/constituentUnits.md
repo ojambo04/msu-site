@@ -6,8 +6,8 @@ header:
   bannerImage: /msu-content/images/6753.jpg
 units:
   - name: Pudunamei Youth and Students' Organisation
-    motto: Progress & Prosper
-    establishedYear: '1950'
+    motto: Learn Lead Serve
+    establishedYear: '1974'
     zone: Manipur
     location: Pudunamei Village, Manipur
     email: ''
@@ -161,4 +161,16 @@ units:
     secretary: H. Kaikho
     secretaryImage: /msu-content/images/6685.jpg
     secretaryPhone: '9366460991'
+  - name: Rabunamei Students' Union
+    motto: Arise and Shine
+    establishedYear: '1952'
+    zone: Manipur
+    location: Mao
+    email: ''
+    president: Ashuli Kholi
+    presidentImage: /msu-content/images/6691.jpg
+    presidentPhone: '9354343978'
+    secretary: Asohrii Piku
+    secretaryImage: /msu-content/images/6688.jpg
+    secretaryPhone: '7005016811'
 ---
