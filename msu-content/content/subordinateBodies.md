@@ -40,7 +40,7 @@ bodies:
     email: msu.dimapur@gmail.com
     president: Samuel Kape
     presidentImage: ''
-    presidentPhone: +91 9774011223
+    presidentPhone: '+918974653621'
     secretary: Secretary Name
     secretaryImage: ''
     secretaryPhone: +91 9615011223
