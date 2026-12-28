@@ -1,10 +1,15 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Download, FileText, ArrowRight, AlertCircle, SearchX } from 'lucide-react';
+import { Calendar, Download, ArrowRight, AlertCircle, SearchX, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getFileUrl } from '../utils/getFileUrl';
 import { formatDate } from '../utils/formatDate';
 
+const NOTICES_PER_PAGE = 9;
+
 const NoticeList = ({ notices, filter, searchQuery, onResetFilters }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const listTopRef = useRef(null);
+
   const filteredNotices = useMemo(() => {
     if (!notices) return [];
 
@@ -21,20 +26,47 @@ const NoticeList = ({ notices, filter, searchQuery, onResetFilters }) => {
     });
   }, [notices, filter, searchQuery]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filter, searchQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredNotices.length / NOTICES_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * NOTICES_PER_PAGE;
+  const paginatedNotices = filteredNotices.slice(startIdx, startIdx + NOTICES_PER_PAGE);
+
+  const handlePageChange = (nextPage) => {
+    const clamped = Math.max(1, Math.min(nextPage, totalPages));
+    setCurrentPage(clamped);
+    listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 pb-20 slide-up" style={{ animationDelay: '150ms' }}>
+    <div ref={listTopRef} className="w-full max-w-6xl mx-auto px-4 pb-20 scroll-mt-28 slide-up" style={{ animationDelay: '150ms' }}>
       
       {/* Result Count Header */}
       <div className="flex items-center justify-between mb-5 px-1 text-sm text-slate-500 dark:text-zinc-400">
         <span>
-          Showing <strong className="text-slate-800 dark:text-zinc-200">{filteredNotices.length}</strong>{' '}
-          {filteredNotices.length === 1 ? 'notice' : 'notices'}
+          {filteredNotices.length > 0 ? (
+            <>
+              Showing <strong className="text-slate-800 dark:text-zinc-200">{startIdx + 1}</strong>–
+              <strong className="text-slate-800 dark:text-zinc-200">
+                {Math.min(startIdx + NOTICES_PER_PAGE, filteredNotices.length)}
+              </strong>{' '}
+              of <strong className="text-slate-800 dark:text-zinc-200">{filteredNotices.length}</strong>{' '}
+              {filteredNotices.length === 1 ? 'notice' : 'notices'}
+            </>
+          ) : (
+            <>
+              Showing <strong className="text-slate-800 dark:text-zinc-200">0</strong> notices
+            </>
+          )}
         </span>
       </div>
 
       {/* Notice Cards List */}
       <div className="space-y-4">
-        {filteredNotices.map((notice, index) => {
+        {paginatedNotices.map((notice, index) => {
           const attachedFile = notice.file || notice.pdf;
           const downloadUrl = attachedFile ? getFileUrl(attachedFile) : null;
           const isUrgent = Boolean(notice.urgent);
@@ -153,6 +185,55 @@ const NoticeList = ({ notices, filter, searchQuery, onResetFilters }) => {
           </div>
         )}
       </div>
+
+      {totalPages > 1 && (
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 shadow-sm">
+          <p className="text-xs md:text-sm font-medium text-slate-500 dark:text-zinc-400">
+            Page <span className="font-bold text-slate-800 dark:text-zinc-200">{safePage}</span> of{' '}
+            <span className="font-bold text-slate-800 dark:text-zinc-200">{totalPages}</span>
+          </p>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Prev</span>
+            </button>
+
+            <div className="flex items-center gap-1">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => handlePageChange(page)}
+                  aria-current={page === safePage ? 'page' : undefined}
+                  className={`w-9 h-9 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                    page === safePage
+                      ? 'bg-[#20387b] text-white shadow-sm'
+                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
     </div>
   );

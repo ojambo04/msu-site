@@ -85,15 +85,9 @@ const ConstituentUnits = ({ units = [] }) => {
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-serif tracking-tight">
               Constituent Units
             </h2>
-            <p className="text-slate-600 dark:text-zinc-400 text-sm md:text-base mt-2 max-w-2xl leading-relaxed">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm md:text-base mt-2 leading-relaxed">
               Official leadership directory across the constituent units of the Mao Students' Union. Select any unit to view its leadership and contact details.
             </p>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/90 dark:bg-zinc-800/80 border border-slate-200/80 dark:border-zinc-700/80 shadow-sm text-xs md:text-sm font-medium text-slate-600 dark:text-zinc-300 shrink-0">
-            <span>Showing</span>
-            <span className="font-bold text-[#20387b] dark:text-blue-300">{filteredUnits.length}</span>
-            <span>of {units.length} units</span>
           </div>
         </div>
       </div>
@@ -112,20 +106,18 @@ const ConstituentUnits = ({ units = [] }) => {
                 key={zone}
                 type="button"
                 onClick={() => setSelectedZone(zone)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all duration-150 cursor-pointer select-none shrink-0 ${
-                  isActive
-                    ? 'bg-[#20387b] text-white shadow-md shadow-blue-950/15'
-                    : 'bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700'
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-semibold transition-all duration-150 cursor-pointer select-none shrink-0 ${isActive
+                  ? 'bg-[#20387b] text-white shadow-md shadow-blue-950/15'
+                  : 'bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-700'
+                  }`}
               >
                 <span>{zone}</span>
                 {count !== undefined && (
                   <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
-                    }`}
+                    className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${isActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
+                      }`}
                   >
                     {count}
                   </span>
@@ -187,11 +179,10 @@ const ConstituentUnits = ({ units = [] }) => {
             return (
               <div
                 key={unitKey}
-                className={`bg-white dark:bg-zinc-900 rounded-2xl border transition-all duration-200 overflow-hidden ${
-                  isExpanded
-                    ? 'border-blue-200 dark:border-blue-900/60 shadow-md'
-                    : 'border-slate-200/90 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 shadow-[0_2px_8px_rgb(0,0,0,0.02)]'
-                }`}
+                className={`bg-white dark:bg-zinc-900 rounded-2xl border transition-all duration-200 overflow-hidden ${isExpanded
+                  ? 'border-blue-200 dark:border-blue-900/60 shadow-md'
+                  : 'border-slate-200/90 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 shadow-[0_2px_8px_rgb(0,0,0,0.02)]'
+                  }`}
               >
                 {/* Accordion Trigger Row */}
                 <div
@@ -250,11 +241,10 @@ const ConstituentUnits = ({ units = [] }) => {
                       {isExpanded ? 'Hide details' : 'View leadership'}
                     </span>
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
-                        isExpanded
-                          ? 'bg-[#20387b] text-white rotate-180'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 group-hover:bg-slate-200 dark:group-hover:bg-zinc-700'
-                      }`}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${isExpanded
+                        ? 'bg-[#20387b] text-white rotate-180'
+                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 group-hover:bg-slate-200 dark:group-hover:bg-zinc-700'
+                        }`}
                     >
                       <ChevronDown className="w-4 h-4" />
                     </div>
