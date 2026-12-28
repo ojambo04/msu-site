@@ -1,5 +1,5 @@
 ---
-title: MSU Martyars' Trophy
+title: MSU Martyrs' Trophy
 fromDate: 2026-09-21
 toDate: 2026-10-06
 status: past
