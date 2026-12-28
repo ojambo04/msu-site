@@ -14,3 +14,5 @@ images:
 ---
 
 The inaugural 2026 Scholarship Programme, instituted by the Mao Students' Union (MSU) with the direct backing of the MSU Executive Committee, is a community-driven initiative that formally conferred merit-based financial assistance in November 2026 upon selected students across 13 private schools in the Mao region affiliated with the Mao Area Private Schools' Association (MAPSA). Established to honour academic distinction, alleviate financial barriers for deserving scholars, broaden awareness of educational funding avenues, and cultivate a robust culture of academic pursuit within the Mao community, this milestone programme underscores a sustained commitment to regional educational advancement.
+
+​The Union extends its profound gratitude to our dedicated alumni and the many generous sponsors whose philanthropic contributions brought this vision to fruition. Your unwavering support and collective investment in our youth have been instrumental in making this initiative a reality and shaping a brighter future for the community.
