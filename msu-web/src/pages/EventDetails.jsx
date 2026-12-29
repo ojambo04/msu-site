@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useMarkdown } from '../hooks/useMarkdown';
+import { useSEO } from '../hooks/useSEO';
 import { getImageUrl } from '../utils/getFileUrl';
 import { getYoutubeEmbedUrl } from '../utils/getYoutubeEmbedUrl';
 import { formatEventDate } from '../utils/formatDate';
@@ -12,6 +13,11 @@ const EventDetails = () => {
   const { slug } = useParams();
   // Fetch the individual event MD file by its slug
   const { attributes, content, loading } = useMarkdown(`events/${slug}.md`);
+
+  useSEO({
+    title: attributes?.title || 'Event Details',
+    description: attributes?.snippet || attributes?.description || "Event details from the Mao Students' Union.",
+  });
 
   if (loading) {
     return (

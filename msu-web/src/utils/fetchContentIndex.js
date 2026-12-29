@@ -34,3 +34,18 @@ export const fetchContentIndex = async (section) => {
     return {};
   }
 };
+
+/**
+ * Fetches the unified search-index.json across all portal sections.
+ */
+export const fetchSearchIndex = async () => {
+  try {
+    const url = getContentUrl('search-index.json');
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed to fetch search-index.json: ${res.statusText}`);
+    return await res.json();
+  } catch (err) {
+    console.error('[fetchSearchIndex]', err);
+    return { items: [] };
+  }
+};

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Calendar } from 'lucide-react';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { useContentIndex } from '../hooks/useContentIndex';
+import { useSEO } from '../hooks/useSEO';
 import TabNavigation from '../components/TabNavigation';
 import SelectDropdown from '../components/SelectDropdown';
 import ExecutiveLeaders from '../components/ExecutiveLeaders';
@@ -36,6 +37,18 @@ const Leadership = () => {
   const loading = lExec || lUnits || lBodies;
 
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
+
+  const execHeader = execData?.header;
+  const currentHeader = activeTab === 'units'
+    ? unitsData?.header || { title: 'Constituent Units & Branches', subtitle: 'Regional and institutional constituent units of Mao Students\' Union.' }
+    : activeTab === 'bodies'
+      ? bodiesData?.header || { title: 'Subordinate Bodies & Cells', subtitle: 'Specialized constitutional commissions, boards, and councils under MSU.' }
+      : execHeader || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
+
+  useSEO({
+    title: currentHeader.title,
+    description: currentHeader.subtitle,
+  });
 
   useEffect(() => {
     setActiveTab(resolveTab(location));
@@ -97,13 +110,6 @@ const Leadership = () => {
       </div>
     );
   }
-
-  const execHeader = execData?.header;
-  const currentHeader = activeTab === 'units'
-    ? unitsData?.header || { title: '27 Constituent Units & Branches', subtitle: 'Regional and institutional constituent units of Mao Students\' Union.' }
-    : activeTab === 'bodies'
-      ? bodiesData?.header || { title: '4 Subordinate Bodies & Cells', subtitle: 'Specialized constitutional commissions, boards, and councils under MSU.' }
-      : execHeader || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
 
   return (
     <div className="w-full flex flex-col items-center pb-20 bg-slate-50 dark:bg-zinc-950 min-h-screen fade-in">

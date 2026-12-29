@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Quote, ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 import ImageModal from './ImageModal';
 import { getImageUrl } from '../utils/getFileUrl';
 import { getInitials, getAvatarColorClass } from '../utils/getInitials';
@@ -50,7 +50,7 @@ const HallOfFame = ({ data }) => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8 gap-6">
         <div>
-          <h4 className="text-xs font-bold text-accent dark:text-amber-400 tracking-widest uppercase mb-1">Legendary Leadership</h4>
+          <h4 className="text-sm font-bold text-accent dark:text-amber-400 tracking-widest uppercase mb-1">Past Leadership</h4>
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white font-serif">Hall of Fame</h2>
         </div>
 
@@ -59,22 +59,20 @@ const HallOfFame = ({ data }) => {
           <button
             type="button"
             onClick={() => setActiveTab('presidents')}
-            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all duration-300 ${
-              activeTab === 'presidents'
-                ? 'bg-[#1e3a8a] text-white shadow-sm'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all duration-300 ${activeTab === 'presidents'
+              ? 'bg-[#1e3a8a] text-white shadow-sm'
+              : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
           >
             Presidents
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('secretaries')}
-            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all duration-300 ${
-              activeTab === 'secretaries'
-                ? 'bg-[#1e3a8a] text-white shadow-sm'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all duration-300 ${activeTab === 'secretaries'
+              ? 'bg-[#1e3a8a] text-white shadow-sm'
+              : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
           >
             Secretaries
           </button>
@@ -87,61 +85,55 @@ const HallOfFame = ({ data }) => {
           const itemKey = `${activeTab}-${startIdx + index}`;
           const canPreview = Boolean(person.image) && !failedImages.has(itemKey);
 
+          const hasDescription = Boolean(person.description && person.description.trim());
+
           return (
             <div
               key={itemKey}
-              className="group relative bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-2xl border border-slate-100 dark:border-zinc-800 transition-all duration-500 hover:-translate-y-2 overflow-hidden slide-up flex flex-col h-full"
-              style={{ animationDelay: `${index * 50}ms` }}
+              className="group relative bg-white dark:bg-zinc-900 rounded-2xl p-6 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-xl border border-slate-200/90 dark:border-zinc-800 transition-all duration-300 hover:-translate-y-1 overflow-hidden slide-up flex flex-col h-full"
+              style={{ animationDelay: `${index * 45}ms` }}
             >
-              {/* Subtle Gradient Background */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full -mr-8 -mt-8 transition-transform duration-700 group-hover:scale-150"></div>
-
               <div className="relative z-10 flex flex-col h-full">
-                {/* Header: Image + Basic Info */}
-                <div className={`flex items-center gap-5 ${person.description?.trim() ? 'mb-6' : ''}`}>
-                  <div className="relative shrink-0">
-                    <div className="absolute inset-0 bg-primary/20 rounded-full blur-md group-hover:blur-xl transition-all duration-500"></div>
-                    <div
-                      className={`relative w-20 h-20 rounded-full p-[3px] bg-gradient-to-br from-[#1e3a8a] to-amber-500 shadow-md ${
-                        canPreview ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
+                {/* Portrait + Name + Tenure */}
+                <div className="flex items-center gap-4">
+                  <div
+                    className={`w-16 h-16 rounded-full overflow-hidden shrink-0 ring-2 ring-slate-200 dark:ring-zinc-700 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 shadow-sm flex items-center justify-center bg-slate-100 dark:bg-zinc-800 ${canPreview ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
                       }`}
-                      onClick={() => canPreview && setSelectedPerson(person)}
-                      title={canPreview ? `View ${person.name}'s photo` : undefined}
-                    >
-                      <div className="w-full h-full rounded-full overflow-hidden bg-white dark:bg-zinc-900 border-2 border-white dark:border-zinc-900 flex items-center justify-center">
-                        {canPreview ? (
-                          <img
-                            src={getImageUrl(person.image)}
-                            alt={person.name}
-                            onError={() => markImageFailed(itemKey)}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                          />
-                        ) : (
-                          <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-xl select-none ${getAvatarColorClass(person.name)}`}>
-                            {getInitials(person.name)}
-                          </div>
-                        )}
+                    onClick={() => canPreview && setSelectedPerson(person)}
+                    title={canPreview ? `View ${person.name}'s photo` : undefined}
+                  >
+                    {canPreview ? (
+                      <img
+                        src={getImageUrl(person.image)}
+                        alt={person.name}
+                        onError={() => markImageFailed(itemKey)}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className={`w-full h-full flex items-center justify-center font-serif font-bold text-lg select-none ${getAvatarColorClass(person.name)}`}>
+                        {getInitials(person.name)}
                       </div>
-                    </div>
+                    )}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-serif leading-tight group-hover:text-[#1e3a8a] dark:group-hover:text-amber-400 transition-colors duration-300">
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white font-serif leading-snug group-hover:text-[#20387b] dark:group-hover:text-blue-300 transition-colors">
                       {person.name}
                     </h3>
-                    <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-50 dark:bg-zinc-800/80 text-[10px] font-bold text-slate-500 dark:text-zinc-400 tracking-widest uppercase mt-2 border border-slate-200/60 dark:border-zinc-700/60 shadow-sm">
-                      {person.tenure}
-                    </div>
+                    {person.tenure && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 mt-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-[11px] font-bold text-[#20387b] dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
+                        <Calendar className="w-3 h-3 text-amber-500" />
+                        {person.tenure}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                {/* Quote Area */}
-                {person.description?.trim() && (
-                  <div className="relative flex-1 flex mt-2">
-                    <div className="flex flex-col items-center mr-4 shrink-0 mt-1">
-                      <Quote className="w-5 h-5 text-slate-300 dark:text-zinc-600 transform rotate-180 group-hover:text-[#1e3a8a] dark:group-hover:text-amber-500 transition-colors duration-500 fill-current" />
-                      <div className="w-[2px] flex-1 bg-slate-200 dark:bg-zinc-800 mt-2 rounded-full group-hover:bg-[#1e3a8a]/40 dark:group-hover:bg-amber-500/40 transition-colors duration-500"></div>
-                    </div>
-                    <p className="text-sm md:text-base text-slate-600 dark:text-zinc-400 italic leading-relaxed">
+                {/* Optional Contribution Quote */}
+                {hasDescription && (
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-start gap-2.5 flex-1">
+                    <Quote className="w-4 h-4 text-amber-500/70 shrink-0 mt-0.5 transform rotate-180" />
+                    <p className="text-sm text-slate-600 dark:text-zinc-300 italic leading-relaxed">
                       {person.description.trim().replace(/^"|"$/g, '')}
                     </p>
                   </div>
@@ -181,11 +173,10 @@ const HallOfFame = ({ data }) => {
                   type="button"
                   onClick={() => handlePageChange(page)}
                   aria-current={page === safePage ? 'page' : undefined}
-                  className={`w-9 h-9 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${
-                    page === safePage
-                      ? 'bg-[#1e3a8a] text-white shadow-sm'
-                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
-                  }`}
+                  className={`w-9 h-9 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${page === safePage
+                    ? 'bg-[#1e3a8a] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                    }`}
                 >
                   {page}
                 </button>

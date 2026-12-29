@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useMarkdown } from '../hooks/useMarkdown';
+import { useSEO } from '../hooks/useSEO';
 import { getFileUrl, openPdfInNewTab } from '../utils/getFileUrl';
 import Timeline from '../components/Timeline';
 import HallOfFame from '../components/HallOfFame';
@@ -10,6 +11,11 @@ import HeroBanner from '../components/HeroBanner';
 const About = () => {
   const { content, attributes, loading } = useMarkdown('about.md');
   const { attributes: hallOfFameAttrs, loading: hallOfFameLoading } = useMarkdown('hallOfFame.md');
+
+  useSEO({
+    title: attributes?.header?.title || 'About & History',
+    description: attributes?.header?.subtitle || "History, mission, vision, and Hall of Fame of the Mao Students' Union.",
+  });
 
   useEffect(() => {
     if (!loading && !hallOfFameLoading && window.location.hash === '#hall-of-fame') {

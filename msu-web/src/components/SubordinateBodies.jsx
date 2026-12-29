@@ -29,7 +29,7 @@ const SubordinateBodies = ({ bodies = [] }) => {
               Apex Regional Leadership
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-serif tracking-tight">
-              {bodies.length} Subordinate Bodies
+              Subordinate Bodies
             </h2>
             <p className="text-slate-600 dark:text-zinc-400 text-sm md:text-base mt-2 leading-relaxed">
               Official executive directory of the apex subordinate bodies of the Mao Students' Union. Select a body below to view its leadership.
@@ -48,14 +48,14 @@ const SubordinateBodies = ({ bodies = [] }) => {
               type="button"
               onClick={() => setActiveIndex(index)}
               className={`text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${isSelected
-                  ? 'bg-[#20387b] text-white border-[#20387b] shadow-lg shadow-blue-950/15'
-                  : 'bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 border-slate-200/90 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                ? 'bg-[#20387b] text-white border-[#20387b] shadow-lg shadow-blue-950/15'
+                : 'bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 border-slate-200/90 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                 }`}
             >
               <span
                 className={`inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full mb-2 ${isSelected
-                    ? 'bg-white/15 text-amber-300'
-                    : 'bg-blue-50 dark:bg-blue-950/60 text-[#20387b] dark:text-blue-300'
+                  ? 'bg-white/15 text-amber-300'
+                  : 'bg-blue-50 dark:bg-blue-950/60 text-[#20387b] dark:text-blue-300'
                   }`}
               >
                 {body.zone || 'Apex Body'}

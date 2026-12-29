@@ -128,6 +128,9 @@ function excludeContentFromDistPlugin() {
 }
 
 // https://vite.dev/config/
+const siteUrl = (process.env.VITE_SITE_URL || 'https://maostudentsunion.in').replace(/\/+$/, '')
+process.env.VITE_SITE_URL = siteUrl
+
 export default defineConfig({
   // Set VITE_BASE_URL=/repo-name/ in GitHub Actions for project pages (no custom domain).
   // Leave unset (defaults to /) when using a custom domain or Netlify.

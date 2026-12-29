@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Target, Eye } from 'lucide-react';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { useContentIndex } from '../hooks/useContentIndex';
+import { useSEO } from '../hooks/useSEO';
 import { getImageUrl } from '../utils/getFileUrl';
 import { getEffectiveEventStatus, parseDateBadge } from '../utils/eventStatus';
-import { formatDate } from '../utils/formatDate';
+import { formatDate, formatEventDate } from '../utils/formatDate';
+
+const getEventCoverImage = (event) => {
+  const candidate = event?.image || event?.bannerImage || (Array.isArray(event?.images) ? event.images[0] : null);
+  if (!candidate) return '';
+  if (typeof candidate === 'string') return candidate;
+  return candidate.url || candidate.image || candidate.src || '';
+};
 
 const Home = () => {
   const { attributes: homeData } = useMarkdown('home.md');
@@ -14,14 +22,33 @@ const Home = () => {
   const { attributes: aboutData } = useMarkdown('about.md');
   const { attributes: contactData } = useMarkdown('contact.md');
 
-  // Filter only upcoming events, sorted chronologically ascending (closest upcoming first), max 3
-  const upcomingEvents = (eventsIndex?.events || [])
-    .filter(event => getEffectiveEventStatus(event) === 'upcoming')
-    .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
-    .slice(0, 3);
+  useSEO({
+    description: homeData?.hero?.description,
+  });
 
-  // Take the 3 latest notices (notices index is pre-sorted newest first)
-  const latestNotices = (noticesIndex?.notices || []).slice(0, 3);
+  // Filter only upcoming events, sorted chronologically ascending (closest upcoming first), max 2
+  const upcomingEvents = useMemo(() => {
+    return (eventsIndex?.events || [])
+      .filter((event) => getEffectiveEventStatus(event) === 'upcoming')
+      .sort((a, b) => (a.fromDate || a.date || '').localeCompare(b.fromDate || b.date || ''))
+      .slice(0, 2);
+  }, [eventsIndex?.events]);
+
+  // Filter past events and randomly select 3
+  const randomPastEvents = useMemo(() => {
+    const past = (eventsIndex?.events || []).filter(
+      (event) => getEffectiveEventStatus(event) === 'past'
+    );
+    const shuffled = [...past];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled.slice(0, 3);
+  }, [eventsIndex?.events]);
+
+  // Take the 2 latest notices (notices index is pre-sorted newest first)
+  const latestNotices = (noticesIndex?.notices || []).slice(0, 2);
 
   return (
     <div className="flex flex-col w-full">
@@ -121,35 +148,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="px-6 bg-slate-50 dark:bg-zinc-950 relative z-20 pb-16">
-        <div className="max-w-6xl mx-auto bg-[#152759] dark:bg-zinc-900 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[#20387b] dark:border-zinc-800 py-12 flex flex-col md:flex-row items-center justify-between divide-y md:divide-y-0 md:divide-x divide-[#20387b] dark:divide-zinc-800 relative overflow-hidden">
-          {/* Subtle background pattern for stats */}
-          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
-
-          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[0]?.value || '93+ Years'}</h3>
-            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[0]?.label || 'ESTD 1933'}</p>
-          </div>
-
-          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[1]?.value || '27 Units'}</h3>
-            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[1]?.label || 'ACROSS REGIONS'}</p>
-          </div>
-
-          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[2]?.value || '4 Bodies'}</h3>
-            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[2]?.label || 'SUBORDINATE CELLS'}</p>
-          </div>
-
-          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[3]?.value || '15,000+'}</h3>
-            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[3]?.label || 'STUDENTS REPRESENTED'}</p>
-          </div>
-
-        </div>
-      </section>
-
       {/* Mission & Vision Section */}
       <section className="py-24 bg-white dark:bg-zinc-950 px-6 relative overflow-hidden">
         {/* Abstract Background Elements */}
@@ -221,6 +219,35 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Stats Section */}
+      <section className="pt-16 px-6 bg-slate-50 dark:bg-zinc-950 relative z-20">
+        <div className="max-w-6xl mx-auto bg-[#152759] dark:bg-zinc-900 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[#20387b] dark:border-zinc-800 py-12 flex flex-col md:flex-row items-center justify-between divide-y md:divide-y-0 md:divide-x divide-[#20387b] dark:divide-zinc-800 relative overflow-hidden">
+          {/* Subtle background pattern for stats */}
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
+
+          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
+            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[0]?.value || '93+ Years'}</h3>
+            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[0]?.label || 'ESTD 1933'}</p>
+          </div>
+
+          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
+            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[1]?.value || '27 Units'}</h3>
+            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[1]?.label || 'ACROSS REGIONS'}</p>
+          </div>
+
+          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
+            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[2]?.value || '4 Bodies'}</h3>
+            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[2]?.label || 'SUBORDINATE CELLS'}</p>
+          </div>
+
+          <div className="flex-1 w-full text-center py-6 md:py-0 relative z-10">
+            <h3 className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">{homeData?.stats?.[3]?.value || '15,000+'}</h3>
+            <p className="text-xs font-bold text-amber-500 uppercase tracking-widest">{homeData?.stats?.[3]?.label || 'STUDENTS REPRESENTED'}</p>
+          </div>
+
+        </div>
+      </section>
+
       {/* Latest Updates & Events */}
       <section className="py-24 bg-slate-50 dark:bg-zinc-950 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -243,7 +270,7 @@ const Home = () => {
             <div className="space-y-4">
               {upcomingEvents.length > 0 ? (
                 upcomingEvents.map((event, i) => {
-                  const { month, day } = parseDateBadge(event.date);
+                  const { month, day } = parseDateBadge(event.fromDate || event.date);
                   return (
                     <div key={event.slug || i} className="bg-white dark:bg-zinc-900 p-5 rounded-2xl border border-slate-100 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow flex items-start gap-5">
                       <div className="bg-amber-50 dark:bg-amber-900/30 border border-amber-100 dark:border-amber-800 rounded-xl p-3 flex flex-col items-center justify-center min-w-[70px]">
@@ -335,6 +362,90 @@ const Home = () => {
 
         </div>
       </section>
+
+      {/* Past Events Single Row */}
+      {randomPastEvents.length > 0 && (
+        <section className="pb-24 bg-slate-50 dark:bg-zinc-950 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex justify-between items-end mb-8">
+              <div>
+                <h2 className="text-3xl font-bold font-serif text-slate-900 dark:text-white mb-2">Past Events</h2>
+                <div className="h-1 w-20 bg-amber-500 rounded-full"></div>
+              </div>
+              <Link to="/events?tab=past" className="text-sm font-bold text-[#20387b] dark:text-blue-400 hover:underline flex items-center">
+                View All
+                <svg className="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {randomPastEvents.map((event, i) => {
+                const coverImage = getEventCoverImage(event);
+                return (
+                  <div
+                    key={event.slug || i}
+                    className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-100 dark:border-zinc-800 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col group"
+                  >
+                    {coverImage && (
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-zinc-800">
+                        <img
+                          src={getImageUrl(coverImage)}
+                          alt={event.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.currentTarget.parentElement.style.display = 'none';
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    <div className="p-5 flex-1 flex flex-col">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500 dark:text-zinc-400 mb-2">
+                        {(event.fromDate || event.date) && (
+                          <span className="flex items-center">
+                            <svg className="w-3.5 h-3.5 mr-1 shrink-0 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            {formatEventDate(event)}
+                          </span>
+                        )}
+                        {event.location && (
+                          <span className="flex items-center truncate">
+                            <svg className="w-3.5 h-3.5 mr-1 shrink-0 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span className="truncate">{event.location}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <h4 className="text-lg font-bold font-serif text-slate-900 dark:text-white mb-2 line-clamp-1 group-hover:text-[#20387b] dark:group-hover:text-blue-400 transition-colors">
+                        {event.title}
+                      </h4>
+
+                      <p className="text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 mb-4">
+                        {event.snippet || event.description}
+                      </p>
+
+                      {event.hasBody && (
+                        <Link
+                          to={`/events/${event.slug}`}
+                          className="mt-auto inline-flex items-center text-xs font-bold text-[#20387b] dark:text-blue-400 hover:underline"
+                        >
+                          Read details &rarr;
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Social Media Banner */}
       <section className="pb-24 px-6 relative z-10 bg-slate-50 dark:bg-zinc-950">

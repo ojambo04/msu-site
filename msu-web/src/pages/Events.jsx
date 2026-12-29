@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useContentIndex } from '../hooks/useContentIndex';
+import { useSEO } from '../hooks/useSEO';
 import { getEffectiveEventStatus } from '../utils/eventStatus';
 import EventList from '../components/EventList';
 import TabNavigation from '../components/TabNavigation';
@@ -22,6 +23,11 @@ const Events = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
+
+  useSEO({
+    title: data?.header?.title || 'Events & Programs',
+    description: data?.header?.subtitle || "Upcoming, ongoing, and past cultural, literary, and community events of the Mao Students' Union.",
+  });
 
   useEffect(() => {
     setActiveTab(resolveTab(location));

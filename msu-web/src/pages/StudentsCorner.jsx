@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { useContentIndex } from '../hooks/useContentIndex';
+import { useSEO } from '../hooks/useSEO';
 import ResourceList from '../components/ResourceList';
 import TabNavigation from '../components/TabNavigation';
 import HeroBanner from '../components/HeroBanner';
@@ -32,6 +33,11 @@ const StudentsCorner = () => {
   const loading = lStudents || lScholarships || lJobs || lExams;
 
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
+
+  useSEO({
+    title: studentsData?.header?.title || "Students' Corner",
+    description: studentsData?.header?.subtitle || "Scholarships, job vacancies, and competitive exam schedules for Mao students.",
+  });
 
   useEffect(() => {
     setActiveTab(resolveTab(location));

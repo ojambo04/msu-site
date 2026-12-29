@@ -3,9 +3,22 @@ import { Link, NavLink } from 'react-router-dom';
 import { Moon, Sun, Menu, X, Phone, Search } from 'lucide-react';
 import { useMarkdown } from '../hooks/useMarkdown';
 import { getFileUrl, getImageUrl, openPdfInNewTab } from '../utils/getFileUrl';
+import SearchModal from './SearchModal';
 
 const Navbar = ({ toggleTheme, theme }) => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const { attributes: contactData } = useMarkdown('contact.md');
   const { attributes: aboutData } = useMarkdown('about.md');
@@ -96,18 +109,34 @@ const Navbar = ({ toggleTheme, theme }) => {
           </NavLink>
 
           {/* Right Actions */}
-          <div className="hidden lg:flex items-center gap-5">
-            <div className="relative">
-              <input type="text" placeholder="Search Portal..." className="bg-slate-50 dark:bg-zinc-950/70 border border-slate-200 dark:border-zinc-700/80 rounded-full py-2 pl-5 pr-10 text-sm w-64 focus:outline-none focus:border-amber-500 transition-colors dark:text-white placeholder-slate-400" />
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-            </div>
-            <button className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-amber-400 transition-colors ml-2 cursor-pointer" onClick={toggleTheme} aria-label="Toggle Theme">
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-zinc-800/80 hover:bg-slate-200/80 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700/80 text-slate-600 dark:text-zinc-300 text-xs font-semibold transition-colors cursor-pointer"
+              aria-label="Search Portal"
+            >
+              <Search size={15} className="text-slate-400" />
+              <span>Search</span>
+              <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 rounded text-slate-400">
+                Ctrl K
+              </kbd>
+            </button>
+            <button className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-amber-400 transition-colors cursor-pointer" onClick={toggleTheme} aria-label="Toggle Theme">
               {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="lg:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-2">
+            <button
+              type="button"
+              className="p-2 text-slate-700 dark:text-zinc-300 cursor-pointer"
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Search Portal"
+            >
+              <Search size={20} />
+            </button>
             <button className="p-2 text-slate-700 dark:text-zinc-300" onClick={toggleTheme}>
               {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
             </button>
@@ -135,6 +164,7 @@ const Navbar = ({ toggleTheme, theme }) => {
           </div>
         </div>
       </div>
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </header>
   );
 };

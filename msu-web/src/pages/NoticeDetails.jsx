@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useMarkdown } from '../hooks/useMarkdown';
+import { useSEO } from '../hooks/useSEO';
 import { getFileUrl, getImageUrl } from '../utils/getFileUrl';
 import { formatDate } from '../utils/formatDate';
 import ReactMarkdown from 'react-markdown';
@@ -9,6 +10,11 @@ import remarkGfm from 'remark-gfm';
 const NoticeDetails = () => {
   const { slug } = useParams();
   const { attributes, content, loading } = useMarkdown(`notices/${slug}.md`);
+
+  useSEO({
+    title: attributes?.title || 'Notice Details',
+    description: attributes?.snippet || "Official circular from the Mao Students' Union.",
+  });
 
   if (loading) {
     return (

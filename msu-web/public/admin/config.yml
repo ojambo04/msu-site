@@ -242,7 +242,7 @@ collections:
                 required: false
 
       - name: constituentUnits
-        label: "Constituent Units (27 Units)"
+        label: "Constituent Units"
         file: msu-content/content/constituentUnits.md
         fields:
           - name: header
@@ -290,7 +290,7 @@ collections:
               - { name: secretaryPhone, label: "Secretary Phone Number", widget: string, required: false }
 
       - name: subordinateBodies
-        label: "Subordinate Bodies (4 Apex Bodies)"
+        label: "Subordinate Bodies"
         file: msu-content/content/subordinateBodies.md
         fields:
           - name: header
@@ -308,7 +308,7 @@ collections:
                 choose_url: true
                 required: false
           - name: bodies
-            label: "4 Subordinate Bodies"
+            label: "Subordinate Bodies"
             widget: list
             summary: "{{fields.name}} ({{fields.location}})"
             fields:

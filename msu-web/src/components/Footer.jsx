@@ -17,7 +17,7 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
           <div className="text-center">
             <h2 className="text-white font-bold text-lg md:text-xl font-serif">Mao Students' Union — Established 1933</h2>
-            <p className="text-amber-400 font-medium italic mt-1 text-sm md:text-base">"Sacrifice and Progress" — Empowering 15,000+ Mao Students</p>
+            <p className="text-amber-400 font-medium italic mt-1 text-sm md:text-base">"Sacrifice and Progress" — For the welfare of Mao Students</p>
           </div>
         </div>
       </div>

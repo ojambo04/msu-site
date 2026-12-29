@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Search, X, Filter } from 'lucide-react';
 import { useContentIndex } from '../hooks/useContentIndex';
+import { useSEO } from '../hooks/useSEO';
 import NoticeList from '../components/NoticeList';
 import HeroBanner from '../components/HeroBanner';
 
@@ -10,6 +11,11 @@ const Notices = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const { header, notices = [] } = data || {};
+
+  useSEO({
+    title: header?.title || 'Notice & Press Releases',
+    description: header?.subtitle || "Official circulars, press releases, and announcements from the Mao Students' Union.",
+  });
 
   // Compute unique categories and counts
   const { categories, categoryCounts } = useMemo(() => {

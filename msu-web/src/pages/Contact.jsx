@@ -1,10 +1,16 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Building, ExternalLink, Clock, Send, Share2 } from 'lucide-react';
 import { useMarkdown } from '../hooks/useMarkdown';
+import { useSEO } from '../hooks/useSEO';
 import HeroBanner from '../components/HeroBanner';
 
 const Contact = () => {
   const { attributes: contactData } = useMarkdown('contact.md');
+
+  useSEO({
+    title: contactData?.header?.title || 'Contact Us',
+    description: contactData?.header?.subtitle || "Contact the Mao Students' Union Central Headquarters in Tadubi, Senapati, Manipur.",
+  });
 
   const address = contactData?.address || "Central Headquarters, Tadubi Sub-Division / Senapati, Manipur – 795104, India";
   const email = contactData?.email || "contact@maostudentsunion.org";

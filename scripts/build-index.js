@@ -45,13 +45,15 @@ function readEntries(dir) {
       return { slug, hasBody, ...data };
     })
     .sort((a, b) => {
-      // Sort by date descending (ISO dates sort lexicographically).
-      // Non-ISO dates (e.g. "Ongoing") go to the bottom.
-      const da = a.date || '';
-      const db = b.date || '';
-      if (da > db) return -1;
-      if (da < db) return  1;
-      return 0;
+      // Sort by date descending (handles both Date objects and ISO strings).
+      const ta = a.date ? new Date(a.date).getTime() : NaN;
+      const tb = b.date ? new Date(b.date).getTime() : NaN;
+      if (!Number.isNaN(tb) && !Number.isNaN(ta) && tb !== ta) {
+        return tb - ta;
+      }
+      const da = String(a.date || '');
+      const db = String(b.date || '');
+      return db.localeCompare(da);
     });
 }
 
@@ -225,6 +227,100 @@ writeIndex(join(scholarshipsDir, 'index.json'), {
   header: scholarshipsHeader,
   years: allScholarshipYears,
 });
+
+// ─── Unified Search Index ─────────────────────────────────────────────────────
+
+const readFrontmatter = (filename) => {
+  const fullPath = join(contentRoot, filename);
+  if (!existsSync(fullPath)) return {};
+  return matter(readFileSync(fullPath, 'utf-8')).data || {};
+};
+
+const searchItems = [];
+
+// 1. Events
+allEvents.forEach((ev) => {
+  searchItems.push({
+    id: `event-${ev.slug}`,
+    category: 'Events',
+    title: ev.title || ev.slug,
+    snippet: ev.snippet || ev.description || '',
+    keywords: [ev.location, ev.status, ev.fromDate, ev.date].filter(Boolean).join(' '),
+    url: ev.hasBody ? `/events/${ev.slug}` : '/events',
+  });
+});
+
+// 2. Notices
+allNotices.forEach((n) => {
+  searchItems.push({
+    id: `notice-${n.slug}`,
+    category: 'Notices',
+    title: n.title || n.slug,
+    snippet: n.snippet || '',
+    keywords: [n.ref, n.category, n.date].filter(Boolean).join(' '),
+    url: n.hasBody ? `/notices/${n.slug}` : '/notices',
+  });
+});
+
+// 3. Job Vacancies
+const jobsData = readFrontmatter('jobs.md');
+(jobsData.jobs || []).forEach((job, idx) => {
+  searchItems.push({
+    id: `job-${idx}`,
+    category: 'Job Vacancies',
+    title: job.title || '',
+    snippet: job.description || job.department || '',
+    keywords: [job.department, job.deadline].filter(Boolean).join(' '),
+    url: '/students?tab=jobs',
+  });
+});
+
+// 4. Competitive Exams
+const examsData = readFrontmatter('exams.md');
+(examsData.exams || []).forEach((exam, idx) => {
+  searchItems.push({
+    id: `exam-${idx}`,
+    category: 'Competitive Exams',
+    title: exam.title || '',
+    snippet: exam.description || '',
+    keywords: [exam.category, exam.openingDate, exam.closingDate].filter(Boolean).join(' '),
+    url: '/students?tab=exams',
+  });
+});
+
+writeIndex(join(contentRoot, 'search-index.json'), {
+  generatedAt: new Date().toISOString(),
+  items: searchItems.filter((item) => item.title),
+});
+
+// ─── Sitemap & Robots (sitemap.xml, robots.txt) ─────────────────────────────
+
+const SITE_ORIGIN = (process.env.VITE_SITE_URL || 'https://maostudentsunion.in').replace(/\/+$/, '');
+const staticRoutes = [
+  '/',
+  '/about',
+  '/leadership',
+  '/notices',
+  '/events',
+  '/students',
+  '/contact',
+];
+const dynamicRoutes = [
+  ...allEvents.filter((e) => e.hasBody).map((e) => `/events/${e.slug}`),
+  ...allNotices.filter((n) => n.hasBody).map((n) => `/notices/${n.slug}`),
+];
+const allSitemapUrls = [...staticRoutes, ...dynamicRoutes];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allSitemapUrls
+  .map((route) => `  <url><loc>${SITE_ORIGIN}${route}</loc></url>`)
+  .join('\n')}\n</urlset>\n`;
+const sitemapPath = join(repoRoot, 'msu-web', 'public', 'sitemap.xml');
+writeFileSync(sitemapPath, sitemapXml, 'utf-8');
+console.log(`[build-index] ✓ Wrote ${sitemapPath.replace(repoRoot, '').replace(/\\/g, '/')}`);
+
+const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+const robotsPath = join(repoRoot, 'msu-web', 'public', 'robots.txt');
+writeFileSync(robotsPath, robotsTxt, 'utf-8');
+console.log(`[build-index] ✓ Wrote ${robotsPath.replace(repoRoot, '').replace(/\\/g, '/')}`);
 
 console.log('[build-index] Done.');
 

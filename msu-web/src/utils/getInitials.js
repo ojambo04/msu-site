@@ -39,14 +39,10 @@ export const getInitials = (name) => {
 };
 
 const AVATAR_PALETTES = [
-  'bg-gradient-to-br from-[#1e3a8a] via-[#20387b] to-blue-600 text-white',
-  'bg-gradient-to-br from-amber-600 via-orange-500 to-amber-500 text-white',
-  'bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-500 text-white',
-  'bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-500 text-white',
-  'bg-gradient-to-br from-rose-700 via-rose-600 to-pink-500 text-white',
-  'bg-gradient-to-br from-cyan-700 via-sky-600 to-blue-500 text-white',
-  'bg-gradient-to-br from-purple-700 via-purple-600 to-fuchsia-500 text-white',
-  'bg-gradient-to-br from-slate-700 via-slate-600 to-blue-700 text-white',
+  'bg-slate-100 dark:bg-zinc-800 text-[#20387b] dark:text-blue-300',
+  'bg-blue-50 dark:bg-blue-950/60 text-[#20387b] dark:text-blue-300',
+  'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300',
+  'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200',
 ];
 
 /**
