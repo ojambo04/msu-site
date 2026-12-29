@@ -87,19 +87,19 @@ const Navbar = ({ toggleTheme, theme }) => {
       </div>
 
       {/* Middle Bar - White/Dark Slate */}
-      <div className="bg-white dark:bg-zinc-900 py-4 px-6 border-b border-slate-100 dark:border-zinc-800 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <div className="bg-white dark:bg-zinc-900 py-3 px-3 sm:py-4 sm:px-6 border-b border-slate-100 dark:border-zinc-800 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           {/* Logo & Brand */}
-          <NavLink to="/" className="flex items-center gap-4 group">
-            <div className="w-14 h-14 md:w-16 md:h-16 bg-transparent dark:bg-white dark:rounded-full dark:p-1.5 dark:shadow-md dark:ring-1 dark:ring-white/20 shrink-0 flex items-center justify-center relative overflow-hidden">
+          <NavLink to="/" className="flex items-center gap-2.5 sm:gap-4 group min-w-0 flex-1">
+            <div className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-transparent dark:bg-white dark:rounded-full dark:p-1.5 dark:shadow-md dark:ring-1 dark:ring-white/20 shrink-0 flex items-center justify-center relative overflow-hidden">
               <img src={getImageUrl('logo.png')} alt="MSU Logo" className="w-full h-full object-contain" onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
               {/* Fallback generic circular logo if image is missing */}
               <div className="w-full h-full rounded-full border-[3px] border-[#25418b] dark:border-blue-400 hidden flex-col items-center justify-center">
-                <span className="text-[#25418b] dark:text-blue-400 font-bold text-lg leading-none">MSU</span>
+                <span className="text-[#25418b] dark:text-blue-400 font-bold text-sm sm:text-lg leading-none">MSU</span>
               </div>
             </div>
-            <div>
-              <h1 className="text-xl md:text-3xl font-black text-[#20387b] dark:text-white font-serif tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">MAO STUDENTS' UNION</h1>
+            <div className="min-w-0">
+              <h1 className="text-[15px] sm:text-xl md:text-3xl font-black text-[#20387b] dark:text-white font-serif tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors whitespace-nowrap truncate">MAO STUDENTS' UNION</h1>
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-[10px] md:text-sm font-bold text-amber-500 tracking-wider">ESTD - 1933</span>
                 <span className="text-slate-400 text-xs hidden sm:inline">|</span>
@@ -128,20 +128,20 @@ const Navbar = ({ toggleTheme, theme }) => {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-0.5 sm:gap-2 shrink-0">
             <button
               type="button"
-              className="p-2 text-slate-700 dark:text-zinc-300 cursor-pointer"
+              className="p-1.5 sm:p-2 text-slate-700 dark:text-zinc-300 cursor-pointer"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search Portal"
             >
-              <Search size={20} />
+              <Search size={18} />
             </button>
-            <button className="p-2 text-slate-700 dark:text-zinc-300" onClick={toggleTheme}>
-              {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+            <button className="p-1.5 sm:p-2 text-slate-700 dark:text-zinc-300" onClick={toggleTheme} aria-label="Toggle Theme">
+              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
-            <button className="text-slate-700 dark:text-zinc-300 p-2" onClick={toggleMenu}>
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+            <button className="text-slate-700 dark:text-zinc-300 p-1.5 sm:p-2" onClick={toggleMenu} aria-label="Toggle Menu">
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>

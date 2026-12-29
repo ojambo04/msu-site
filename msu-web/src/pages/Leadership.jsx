@@ -38,12 +38,11 @@ const Leadership = () => {
 
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
 
-  const execHeader = execData?.header;
   const currentHeader = activeTab === 'units'
     ? unitsData?.header || { title: 'Constituent Units & Branches', subtitle: 'Regional and institutional constituent units of Mao Students\' Union.' }
     : activeTab === 'bodies'
       ? bodiesData?.header || { title: 'Subordinate Bodies & Cells', subtitle: 'Specialized constitutional commissions, boards, and councils under MSU.' }
-      : execHeader || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
+      : execData?.header || { title: 'Executive Council', subtitle: 'Central Executive Council leadership and office bearers.' };
 
   useSEO({
     title: currentHeader.title,
@@ -117,7 +116,7 @@ const Leadership = () => {
       <HeroBanner
         title={currentHeader.title || 'Executive Council'}
         subtitle={currentHeader.subtitle}
-        bannerImage={currentHeader?.bannerImage || currentHeader?.image || execHeader?.bannerImage}
+        bannerImage={currentHeader?.bannerImage}
       />
 
       {/* Destination Anchors for smooth footer / deep-link scrolling */}
