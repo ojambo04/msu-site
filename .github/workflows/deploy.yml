@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
 env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://maostudentsunion.in' }}
 
 on:
@@ -16,10 +17,10 @@ on:
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
-# Allow only one concurrent deployment
+# Allow only one concurrent deployment without aborting in-flight index commits
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write   # needed to commit the rebuilt index.json
@@ -63,10 +64,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: 'npm'
+          cache-dependency-path: |
+            msu-web/package-lock.json
+            scripts/package-lock.json
 
       - name: Install script dependencies
         if: steps.changes.outputs.content == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
-        run: npm install
+        run: npm ci
         working-directory: scripts
 
       - name: Rebuild events & notices index.json
@@ -74,50 +79,62 @@ jobs:
         run: node scripts/build-index.js
 
       - name: Commit updated indexes (if changed)
+        id: index
         if: steps.changes.outputs.content == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
         run: |
+          if [ -n "$(git status --porcelain msu-web/public/sitemap.xml msu-web/public/robots.txt)" ]; then
+            echo "sitemap_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sitemap_changed=false" >> "$GITHUB_OUTPUT"
+          fi
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add msu-content/content/events/index.json msu-content/content/notices/index.json msu-content/content/leadership/index.json msu-content/content/scholarships/index.json msu-content/content/search-index.json msu-web/public/sitemap.xml msu-web/public/robots.txt
-          git diff --cached --quiet || git commit -m "chore: rebuild content indexes [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild content indexes [skip ci]"
+            git push
+          fi
 
       # ── Phase 2: Build the React app ─────────────────────────────────────
-      # Runs only when msu-web/ source changes. Content-only pushes skip this
-      # phase entirely since the app bundle is not affected by .md file changes.
+      # Runs when msu-web/ changes, workflow changes, or sitemap.xml/robots.txt changed.
       - name: Install web dependencies
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
-        run: npm install
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm ci
+        working-directory: msu-web
+
+      - name: Lint web app
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm run lint
         working-directory: msu-web
 
       - name: Build Vite app
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         run: npm run build
         working-directory: msu-web
         env:
-          # Defaults to /repo-name/ for GitHub Pages (https://<user>.github.io/<repo>/).
-          # Can be overridden by setting repository variable VITE_BASE_URL (e.g. '/' for custom domain).
-          VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/msu-site/' }}
+          # Defaults to '/' for custom domain (https://maostudentsunion.in/).
+          # Can be overridden by setting repository variable VITE_BASE_URL (e.g. '/msu-site/').
+          VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/' }}
 
       # Copies index.html → 404.html so GitHub Pages serves the SPA correctly
       # for direct URL access and React Router deep links.
       - name: Copy index.html as 404.html for SPA routing
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         run: cp msu-web/dist/index.html msu-web/dist/404.html
       
       # ── Phase 3: Deploy to GitHub Pages ──────────────────────────────────
       - name: Setup Pages
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: msu-web/dist
 
       - name: Deploy to GitHub Pages
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v4
 

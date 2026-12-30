@@ -24,13 +24,14 @@ const resolveTab = (location) => {
 
 const StudentsCorner = () => {
   const { attributes: studentsData, loading: lStudents } = useMarkdown('students.md');
+  const { attributes: scholarshipsMeta, loading: lScholarshipsMeta } = useMarkdown('scholarships.md');
   const { data: scholarshipsData, loading: lScholarships } = useContentIndex('scholarships');
   const { attributes: jobsData, loading: lJobs } = useMarkdown('jobs.md');
   const { attributes: examsData, loading: lExams } = useMarkdown('exams.md');
   const location = useLocation();
   const navigate = useNavigate();
 
-  const loading = lStudents || lScholarships || lJobs || lExams;
+  const loading = lStudents || lScholarshipsMeta || lScholarships || lJobs || lExams;
 
   const [activeTab, setActiveTab] = useState(() => resolveTab(location));
 
@@ -62,7 +63,7 @@ const StudentsCorner = () => {
   }
 
   const scholarshipYears = scholarshipsData?.years || [];
-  const scholarshipHeader = scholarshipsData?.header || null;
+  const scholarshipHeader = scholarshipsMeta?.header || null;
   const jobs = jobsData?.jobs || jobsData?.items || studentsData?.jobs || [];
   const exams = examsData?.exams || examsData?.items || studentsData?.exams || [];
 

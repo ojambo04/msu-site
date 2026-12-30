@@ -102,7 +102,7 @@ const SearchModal = ({ isOpen, onClose }) => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search notices, events, jobs, exams..."
+            placeholder="Search notices, events..."
             className="flex-1 bg-transparent text-sm md:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
           />
           {loading && <Loader2 className="w-4 h-4 text-slate-400 animate-spin shrink-0" />}
@@ -129,7 +129,7 @@ const SearchModal = ({ isOpen, onClose }) => {
         <div className="max-h-[60vh] overflow-y-auto p-2">
           {!query.trim() ? (
             <div className="py-10 px-4 text-center text-xs md:text-sm text-slate-500 dark:text-zinc-400">
-              Type a keyword to search across Events, Notices, Job Vacancies, and Competitive Exams.
+              Type a keyword to search across Events and Notices.
             </div>
           ) : loading && items.length === 0 ? (
             <div className="py-10 px-4 text-center text-xs md:text-sm text-slate-500 dark:text-zinc-400">
@@ -152,11 +152,10 @@ const SearchModal = ({ isOpen, onClose }) => {
                       type="button"
                       onClick={() => handleSelect(item)}
                       onMouseEnter={() => setActiveIndex(idx)}
-                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl text-left transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-blue-50 dark:bg-blue-950/60'
-                          : 'hover:bg-slate-50 dark:hover:bg-zinc-800/60'
-                      }`}
+                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl text-left transition-colors cursor-pointer ${isActive
+                        ? 'bg-blue-50 dark:bg-blue-950/60'
+                        : 'hover:bg-slate-50 dark:hover:bg-zinc-800/60'
+                        }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 mb-0.5">
@@ -174,11 +173,10 @@ const SearchModal = ({ isOpen, onClose }) => {
                         )}
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 shrink-0 transition-transform ${
-                          isActive
-                            ? 'text-[#20387b] dark:text-blue-400 translate-x-0.5'
-                            : 'text-slate-300 dark:text-zinc-600'
-                        }`}
+                        className={`w-4 h-4 shrink-0 transition-transform ${isActive
+                          ? 'text-[#20387b] dark:text-blue-400 translate-x-0.5'
+                          : 'text-slate-300 dark:text-zinc-600'
+                          }`}
                       />
                     </button>
                   </li>

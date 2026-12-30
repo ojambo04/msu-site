@@ -199,24 +199,6 @@ writeIndex(join(leadershipDir, 'index.json'), {
 
 const scholarshipsDir = join(contentRoot, 'scholarships');
 
-let scholarshipsHeader = {
-  title: 'Scholarships',
-  subtitle: 'Directory of scholarship recipients and sponsors across schools.',
-};
-const scholarshipsHeaderPaths = [
-  join(contentRoot, 'scholarships.md'),
-  join(scholarshipsDir, 'header.md'),
-];
-for (const p of scholarshipsHeaderPaths) {
-  if (existsSync(p)) {
-    const { data } = matter(readFileSync(p, 'utf-8'));
-    if (data.header) {
-      scholarshipsHeader = data.header;
-      break;
-    }
-  }
-}
-
 const allScholarshipYears = readEntries(scholarshipsDir).sort((a, b) => {
   const ya = String(a.year || a.slug || '');
   const yb = String(b.year || b.slug || '');
@@ -224,17 +206,10 @@ const allScholarshipYears = readEntries(scholarshipsDir).sort((a, b) => {
 });
 
 writeIndex(join(scholarshipsDir, 'index.json'), {
-  header: scholarshipsHeader,
   years: allScholarshipYears,
 });
 
 // ─── Unified Search Index ─────────────────────────────────────────────────────
-
-const readFrontmatter = (filename) => {
-  const fullPath = join(contentRoot, filename);
-  if (!existsSync(fullPath)) return {};
-  return matter(readFileSync(fullPath, 'utf-8')).data || {};
-};
 
 const searchItems = [];
 
@@ -259,32 +234,6 @@ allNotices.forEach((n) => {
     snippet: n.snippet || '',
     keywords: [n.ref, n.category, n.date].filter(Boolean).join(' '),
     url: n.hasBody ? `/notices/${n.slug}` : '/notices',
-  });
-});
-
-// 3. Job Vacancies
-const jobsData = readFrontmatter('jobs.md');
-(jobsData.jobs || []).forEach((job, idx) => {
-  searchItems.push({
-    id: `job-${idx}`,
-    category: 'Job Vacancies',
-    title: job.title || '',
-    snippet: job.description || job.department || '',
-    keywords: [job.department, job.deadline].filter(Boolean).join(' '),
-    url: '/students?tab=jobs',
-  });
-});
-
-// 4. Competitive Exams
-const examsData = readFrontmatter('exams.md');
-(examsData.exams || []).forEach((exam, idx) => {
-  searchItems.push({
-    id: `exam-${idx}`,
-    category: 'Competitive Exams',
-    title: exam.title || '',
-    snippet: exam.description || '',
-    keywords: [exam.category, exam.openingDate, exam.closingDate].filter(Boolean).join(' '),
-    url: '/students?tab=exams',
   });
 });
 
