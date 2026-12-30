@@ -28,11 +28,10 @@ permissions:
   id-token: write
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      should_deploy: ${{ steps.deploy_flag.outputs.should_deploy }}
 
     steps:
       - name: Checkout
@@ -122,19 +121,35 @@ jobs:
         if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         run: cp msu-web/dist/index.html msu-web/dist/404.html
       
-      # ── Phase 3: Deploy to GitHub Pages ──────────────────────────────────
+      # ── Phase 3: Upload Pages artifact ───────────────────────────────────
+      - name: Determine whether to deploy
+        id: deploy_flag
+        run: |
+          if [ "${{ steps.changes.outputs.web }}" = "true" ] || [ "${{ steps.changes.outputs.workflow }}" = "true" ] || [ "${{ steps.index.outputs.sitemap_changed }}" = "true" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Pages
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.deploy_flag.outputs.should_deploy == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.deploy_flag.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: msu-web/dist
 
+  deploy:
+    needs: build
+    if: needs.build.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        if: steps.changes.outputs.web == 'true' || steps.changes.outputs.workflow == 'true' || steps.index.outputs.sitemap_changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deployment
         uses: actions/deploy-pages@v4
 
